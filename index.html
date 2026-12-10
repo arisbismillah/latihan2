@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Kreativitas dan Inovasi | XI TKJ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#0b1120;
+  --panel:#131e32;
+  --panel2:#1b2941;
+  --text:#edf4ff;
+  --muted:#9aabc3;
+  --cyan:#22d3ee;
+  --blue:#3b82f6;
+  --green:#22c55e;
+  --red:#f87171;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  padding:24px 15px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  color:var(--text);
+  background:radial-gradient(circle at top,#172b49 0,#0b1120 55%);
+}
+.container {max-width:760px;margin:auto}
+header {text-align:center;margin:20px 0 28px}
+.logo {
+  display:inline-flex;
+  padding:10px 15px;
+  border:1px solid #284763;
+  border-radius:30px;
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+h1 {font-size:clamp(25px,5vw,38px);margin:17px 0 8px}
+.subtitle {color:var(--muted);font-size:14px;line-height:1.7}
+.card {
+  background:rgba(19,30,50,.96);
+  border:1px solid #263751;
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 18px 55px #0003;
+}
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:22px 0;
+}
+.info {
+  background:var(--panel2);
+  border-radius:13px;
+  padding:14px 8px;
+  text-align:center;
+}
+.info strong {display:block;font-size:20px;color:var(--cyan)}
+.info span {font-size:11px;color:var(--muted)}
+button {
+  font-family:inherit;
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:800;
+  transition:.2s;
+}
+button:disabled {opacity:.35;cursor:not-allowed}
+.primary {
+  width:100%;
+  color:#061522;
+  background:linear-gradient(110deg,var(--cyan),#60a5fa);
+}
+.primary:hover {filter:brightness(1.1);transform:translateY(-1px)}
+.hidden {display:none!important}
+.topline {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:13px;
+}
+.progress {
+  height:8px;
+  background:#263751;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.progress-bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));
+  transition:.3s;
+}
+.question {
+  font-size:19px;
+  line-height:1.65;
+  font-weight:800;
+  margin:0 0 22px;
+}
+.options {display:grid;gap:11px}
+.option {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+  color:var(--text);
+  background:#1b2941;
+  border:1px solid #30435f;
+  padding:15px;
+  font-size:14px;
+  line-height:1.5;
+}
+.option:hover:not(:disabled) {border-color:var(--cyan);background:#203650}
+.option.selected {border-color:var(--cyan);background:#12384a}
+.option.correct {border-color:var(--green);background:#123b32}
+.option.wrong {border-color:var(--red);background:#48252c}
+.letter {
+  width:29px;height:29px;flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:#30435f;
+  font-weight:800;
+}
+.feedback {
+  margin-top:18px;
+  padding:15px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.7;
+}
+.feedback.good {background:#123b32;color:#a7f3d0}
+.feedback.bad {background:#48252c;color:#fecaca}
+.navigation {
+  display:flex;
+  gap:10px;
+  margin-top:23px;
+}
+.navigation button {flex:1}
+.secondary {background:#263751;color:var(--text)}
+.result-score {
+  font-size:58px;
+  font-weight:800;
+  color:var(--cyan);
+  text-align:center;
+  margin:15px 0 5px;
+}
+.result-label {text-align:center;color:var(--muted)}
+.result-message {
+  text-align:center;
+  font-size:17px;
+  font-weight:800;
+  margin:20px 0;
+}
+.review-item {
+  border-bottom:1px solid #30435f;
+  padding:15px 0;
+  font-size:13px;
+  line-height:1.7;
+}
+.review-item:last-child {border:0}
+.review-item strong {display:block;margin-bottom:5px}
+.review-correct {color:#86efac}
+.review-wrong {color:#fca5a5}
+.footer {
+  text-align:center;
+  color:#71839d;
+  font-size:11px;
+  margin:24px 0 10px;
+}
+@media(max-width:500px) {
+  .card {padding:19px}
+  .question {font-size:17px}
+  .info-grid {gap:6px}
+  .info {padding:12px 4px}
+  .navigation {flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">XI TKJ • BANK SOAL</div>
+  <h1>Kreativitas & Inovasi</h1>
+  <div class="subtitle">BAB I — Latihan Soal Kelas XI TKJ<br>Uji pemahamanmu melalui 40 soal pilihan ganda.</div>
+</header>
+
+<section id="startScreen" class="card">
+  <h2>Siap menguji pemahamanmu?</h2>
+  <p class="subtitle">Kerjakan soal dengan teliti. Pilih satu jawaban yang paling tepat pada setiap nomor.</p>
+  <div class="info-grid">
+    <div class="info"><strong>40</strong><span>Jumlah soal</span></div>
+    <div class="info"><strong>A–D</strong><span>Pilihan ganda</span></div>
+    <div class="info"><strong>100</strong><span>Skor maksimal</span></div>
+  </div>
+  <button class="primary" onclick="startQuiz()">MULAI KUIS →</button>
+</section>
+
+<section id="quizScreen" class="card hidden">
+  <div class="topline">
+    <span id="questionNumber">Soal 1 dari 40</span>
+    <span id="answeredCount">Terjawab: 0/40</span>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  <div id="questionText" class="question"></div>
+  <div id="options" class="options"></div>
+  <div id="feedback" class="feedback hidden"></div>
+  <div class="navigation">
+    <button class="secondary" id="prevBtn" onclick="previousQuestion()">← Sebelumnya</button>
+    <button class="primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+  </div>
+</section>
+
+<section id="resultScreen" class="card hidden">
+  <h2 style="text-align:center">Hasil Kuis</h2>
+  <div class="result-score" id="scoreValue">0</div>
+  <div class="result-label">Nilai akhir kamu</div>
+  <div class="result-message" id="resultMessage"></div>
+  <div class="info-grid">
+    <div class="info"><strong id="correctCount">0</strong><span>Benar</span></div>
+    <div class="info"><strong id="wrongCount">0</strong><span>Salah</span></div>
+    <div class="info"><strong>40</strong><span>Total soal</span></div>
+  </div>
+  <button class="primary" onclick="showReview()">LIHAT PEMBAHASAN</button>
+  <button class="secondary" style="width:100%;margin-top:10px" onclick="restartQuiz()">ULANGI KUIS</button>
+  <div id="review" class="hidden" style="margin-top:25px">
+    <h3>Pembahasan Jawaban</h3>
+    <div id="reviewList"></div>
+  </div>
+</section>
+
+<div class="footer">Kuis Mandiri • Kreativitas dan Inovasi • XI TKJ</div>
+</div>
+
+<script>
+const questions = [
+{
+q:"Apa yang dimaksud dengan kreativitas?",
+o:["Kemampuan menghasilkan ide baru, orisinal, dan bermanfaat","Kemampuan meniru seluruh karya orang lain","Proses menjual produk kepada konsumen","Kegiatan menggunakan teknologi tanpa tujuan"],
+a:0,e:"Kreativitas adalah kemampuan menghasilkan ide-ide baru, orisinal, dan bermanfaat."
+},
+{
+q:"Inovasi merupakan proses untuk ....",
+o:["Menyimpan ide tanpa menggunakannya","Mengubah ide kreatif menjadi solusi nyata yang bermanfaat","Menghindari perubahan dalam pekerjaan","Menyalin produk tanpa pengembangan"],
+a:1,e:"Inovasi mengubah ide kreatif menjadi solusi nyata yang memberikan manfaat."
+},
+{
+q:"Perbedaan utama kreativitas dan inovasi terletak pada ....",
+o:["Kreativitas membutuhkan uang, inovasi tidak","Kreativitas hanya untuk seni, inovasi hanya untuk teknologi","Kreativitas menghasilkan gagasan, inovasi menerapkan gagasan","Kreativitas dan inovasi tidak memiliki hubungan"],
+a:2,e:"Kreativitas merupakan tahap menghasilkan ide, sedangkan inovasi mewujudkan ide tersebut."
+},
+{
+q:"Manakah contoh kegiatan kreativitas?",
+o:["Memasarkan produk yang sudah tersedia","Menggunakan logo yang sudah terkenal","Membeli produk dari perusahaan lain","Menggambar desain logo unik untuk produk lokal"],
+a:3,e:"Membuat desain logo unik merupakan kegiatan menghasilkan gagasan baru."
+},
+{
+q:"Contoh penerapan inovasi dalam bidang kemasan adalah ....",
+o:["Menggunakan kemasan ramah lingkungan dari bahan daur ulang","Menggunakan kemasan yang sama tanpa perubahan","Menghilangkan seluruh informasi produk","Membuat kemasan tanpa memperhatikan fungsi"],
+a:0,e:"Kemasan dari bahan daur ulang merupakan contoh penerapan inovasi."
+},
+{
+q:"Kinetic typography merupakan inovasi yang menggunakan ....",
+o:["Bentuk bangunan bergerak","Teks bergerak dalam video","Tanaman yang tumbuh otomatis","Suara tanpa gambar"],
+a:1,e:"Kinetic typography adalah teks bergerak yang digunakan dalam video."
+},
+{
+q:"Tahap pertama dalam menciptakan ide inovasi adalah ....",
+o:["Melakukan pemasaran","Membuat produk akhir","Melakukan riset dan identifikasi masalah","Melakukan distribusi"],
+a:2,e:"Proses dimulai dengan riset dan identifikasi masalah atau kebutuhan."
+},
+{
+q:"Setelah menemukan masalah, tahap berikutnya dalam menciptakan ide inovasi adalah ....",
+o:["Distribusi produk","Menghentikan proses","Melakukan evaluasi akhir","Mencari inspirasi atau referensi"],
+a:3,e:"Setelah masalah diidentifikasi, kita mencari inspirasi dan referensi solusi."
+},
+{
+q:"Pengembangan ide kreatif dapat dilakukan dengan cara ....",
+o:["Mengkombinasikan ide, membuat sketsa, konsep sistem, atau mind mapping","Mengabaikan semua referensi","Langsung menjual produk","Menghentikan diskusi"],
+a:0,e:"Pengembangan ide dapat dilakukan melalui kombinasi gagasan, sketsa, konsep sistem, dan mind mapping."
+},
+{
+q:"Dalam tahap perencanaan dan perancangan inovasi, hal yang perlu ditentukan adalah ....",
+o:["Jumlah pengikut media sosial","Langkah kerja, alat dan bahan, serta waktu pengerjaan","Nama pesaing saja","Harga produk tanpa perencanaan"],
+a:1,e:"Perencanaan mencakup langkah kerja, kebutuhan alat dan bahan, serta waktu."
+},
+{
+q:"Membuat casing CPU menggunakan bahan bekas seperti kayu atau akrilik merupakan contoh ....",
+o:["Kegiatan distribusi","Penghapusan produk","Kreativitas dalam pemecahan masalah dan desain","Kegiatan administrasi"],
+a:2,e:"Membuat casing CPU dari bahan bekas adalah contoh kreativitas."
+},
+{
+q:"Mengembangkan metode pertanian agar hasilnya lebih bermanfaat termasuk contoh ....",
+o:["Kegiatan tanpa tujuan","Peniruan tanpa perubahan","Penghindaran teknologi","Penerapan inovasi"],
+a:3,e:"Pengembangan metode untuk menghasilkan manfaat merupakan penerapan inovasi."
+},
+{
+q:"Kreativitas disebut sebagai langkah awal, sedangkan inovasi disebut sebagai ....",
+o:["Langkah lanjutan untuk mewujudkan ide menjadi nyata","Kegiatan yang tidak berhubungan","Proses menghilangkan gagasan","Kegiatan yang hanya menghasilkan teori"],
+a:0,e:"Inovasi merupakan langkah lanjutan yang menerapkan ide kreatif."
+},
+{
+q:"Menurut materi, tokoh yang menulis karya Productive Thinking adalah ....",
+o:["Edward de Bono","Max Wertheimer","Oriel Villamil","Louis Molina"],
+a:1,e:"Productive Thinking merupakan karya Max Wertheimer."
+},
+{
+q:"Menurut ringkasan materi Rollo May, kreativitas dahulu sering diabaikan karena dianggap ....",
+o:["Terlalu mudah dipelajari","Hanya berkaitan dengan bisnis","Tidak ilmiah dan misterius","Tidak membutuhkan pengalaman"],
+a:2,e:"Materi menjelaskan bahwa kreativitas dahulu dianggap tidak ilmiah, misterius, dan rumit."
+},
+{
+q:"Menurut materi Carballo & McLaughlin (2012), inovasi dapat dipahami melalui ....",
+o:["Jumlah alat yang dimiliki seseorang","Harga sebuah produk saja","Pendapat perusahaan saja","Persepsi dan pengalaman individu terhadap hal baru"],
+a:3,e:"Inovasi dapat dipahami dari sudut pandang dan pengalaman setiap individu."
+},
+{
+q:"Menurut Kabukcu (2015), kreativitas dan inovasi sangat penting dalam ....",
+o:["Keberhasilan kewirausahaan","Menghindari persaingan dengan diam","Mengurangi seluruh kegiatan bisnis","Menghilangkan kebutuhan konsumen"],
+a:0,e:"Kreativitas dan inovasi berperan penting dalam keberhasilan kewirausahaan."
+},
+{
+q:"Tiga komponen utama kreativitas adalah ....",
+o:["Modal, keuntungan, dan pemasaran","Keahlian, motivasi, dan keterampilan berpikir kreatif","Teknologi, internet, dan komputer","Kecepatan, kekuatan, dan ketahanan"],
+a:1,e:"Tiga komponen kreativitas adalah keahlian, motivasi, dan keterampilan berpikir kreatif."
+},
+{
+q:"Motivasi intrinsik berasal dari ....",
+o:["Tekanan orang lain","Hadiah dari perusahaan","Dorongan dari dalam diri sendiri","Ancaman dari lingkungan"],
+a:2,e:"Motivasi intrinsik berasal dari dalam diri, seperti rasa ingin tahu dan kepuasan pribadi."
+},
+{
+q:"Manakah contoh motivasi ekstrinsik?",
+o:["Rasa ingin tahu pribadi","Kepuasan saat belajar","Keinginan mengembangkan kemampuan","Mendapatkan hadiah atau pujian dari orang lain"],
+a:3,e:"Hadiah dan pujian merupakan contoh motivasi dari luar atau ekstrinsik."
+},
+{
+q:"Growth mindset adalah pola pikir yang meyakini bahwa kemampuan dapat ....",
+o:["Terus berkembang melalui kerja keras dan dedikasi","Tidak berubah sejak lahir","Berkembang tanpa proses belajar","Diperoleh hanya melalui hadiah"],
+a:0,e:"Growth mindset percaya kemampuan dapat berkembang melalui kerja keras dan dedikasi."
+},
+{
+q:"Seseorang yang memiliki growth mindset akan menganggap kegagalan sebagai ....",
+o:["Bukti bahwa dirinya tidak mampu","Bagian dari proses belajar","Alasan untuk berhenti mencoba","Hal yang harus selalu dihindari"],
+a:1,e:"Dalam growth mindset, kegagalan merupakan bagian dari proses."
+},
+{
+q:"Salah satu manfaat growth mindset adalah ....",
+o:["Menghindari tantangan","Menolak kritik","Melihat masalah sebagai tantangan yang harus diselesaikan","Tidak mau mempelajari hal baru"],
+a:2,e:"Growth mindset membantu seseorang melihat masalah sebagai tantangan."
+},
+{
+q:"Sikap yang mencerminkan growth mindset dalam kehidupan sehari-hari adalah ....",
+o:["Menolak masukan orang lain","Takut mencoba hal baru","Menyalahkan orang lain saat gagal","Menghargai kritik dan terus belajar"],
+a:3,e:"Menghargai kritik dan terus belajar merupakan penerapan growth mindset."
+},
+{
+q:"Apa tujuan utama Design Thinking?",
+o:["Memahami kebutuhan pengguna dan menemukan solusi kreatif","Membuat produk tanpa mengetahui kebutuhan pengguna","Mengurangi komunikasi dengan pengguna","Mengutamakan keuntungan tanpa melihat masalah"],
+a:0,e:"Design Thinking berpusat pada manusia dan kebutuhan pengguna."
+},
+{
+q:"Tahap Empathize dalam Design Thinking bertujuan untuk ....",
+o:["Mempublikasikan produk","Memahami perasaan, pikiran, dan tindakan pengguna","Membuat laporan keuangan","Menentukan harga jual"],
+a:1,e:"Empathize dilakukan untuk memahami pengguna secara mendalam."
+},
+{
+q:"Affinity mapping digunakan untuk ....",
+o:["Membuat animasi 3D","Menghitung biaya produksi","Mengelompokkan hasil riset ke dalam pola","Mempublikasikan produk"],
+a:2,e:"Affinity mapping membantu mengelompokkan hasil riset agar lebih mudah dipahami."
+},
+{
+q:"Tahap Define dalam Design Thinking berfungsi untuk ....",
+o:["Menguji produk akhir","Membuat desain kemasan","Membagikan produk kepada pengguna","Mengidentifikasi masalah utama pengguna"],
+a:3,e:"Define menggabungkan hasil riset untuk menentukan masalah utama."
+},
+{
+q:"Teknik Crazy Eight dilakukan dengan cara ....",
+o:["Membuat delapan ide secara cepat","Menguji delapan produk akhir","Membuat delapan laporan keuangan","Mewawancarai delapan perusahaan"],
+a:0,e:"Crazy Eight merupakan teknik menghasilkan delapan ide dengan cepat."
+},
+{
+q:"Tahap Prototype adalah tahap untuk ....",
+o:["Menghapus ide yang telah dibuat","Membuat contoh awal dari solusi","Mempublikasikan produk secara luas","Menghentikan pengembangan"],
+a:1,e:"Prototype merupakan contoh awal solusi yang akan dikembangkan."
+},
+{
+q:"Low fidelity prototype biasanya berbentuk ....",
+o:["Produk akhir yang sudah dipasarkan","Aplikasi yang sudah sepenuhnya selesai","Sketsa sederhana di atas kertas","Produk yang telah didistribusikan"],
+a:2,e:"Low fidelity adalah prototipe sederhana, misalnya sketsa di kertas."
+},
+{
+q:"Tahap Test dilakukan dengan tujuan ....",
+o:["Menentukan struktur organisasi","Menghapus semua masukan","Menjual produk kepada konsumen","Menguji prototype dan memperoleh feedback pengguna"],
+a:3,e:"Test menguji prototipe untuk memperoleh masukan dari pengguna."
+},
+{
+q:"Tahap Implement dalam Design Thinking berarti ....",
+o:["Menerapkan solusi dalam praktik nyata","Mencari masalah dari awal","Membuat delapan ide","Mengelompokkan hasil riset"],
+a:0,e:"Implement merupakan tahap menerapkan solusi agar memberi manfaat langsung."
+},
+{
+q:"Metode Villamil–Molina merupakan kerangka kerja untuk mengembangkan ....",
+o:["Perangkat keras jaringan saja","Perangkat lunak multimedia","Sistem operasi komputer saja","Perangkat listrik rumah tangga"],
+a:1,e:"Metode Villamil–Molina digunakan dalam pengembangan perangkat lunak multimedia."
+},
+{
+q:"Tokoh yang memperkenalkan metode Villamil–Molina adalah ....",
+o:["Edward de Bono dan Max Wertheimer","Rollo May dan Kabukcu","Oriel Villamil dan Louis Molina","Carballo dan McLaughlin"],
+a:2,e:"Metode ini diperkenalkan oleh Oriel Villamil dan Louis Molina."
+},
+{
+q:"Dalam struktur organisasi pengembang multimedia, pimpinan tertinggi adalah ....",
+o:["Script Writer","Programmer Komputer","Spesialis Digital Audio","Manajer Produksi"],
+a:3,e:"Manajer Produksi merupakan pimpinan tertinggi dalam struktur organisasi."
+},
+{
+q:"Script Writer, Text Editor, dan Desainer Instruksional termasuk divisi ....",
+o:["Spesialis Konten","Spesialis Audiovisual","Arsitek Multimedia","Manajer Produksi"],
+a:0,e:"Ketiga pekerjaan tersebut termasuk dalam divisi Spesialis Konten."
+},
+{
+q:"Programmer Komputer berada dalam divisi ....",
+o:["Spesialis Konten","Arsitek Multimedia","Spesialis Audiovisual","Manajer Produksi"],
+a:1,e:"Programmer Komputer merupakan bagian dari Arsitek Multimedia."
+},
+{
+q:"Tahap Development dalam metode Villamil–Molina berisi kegiatan ....",
+o:["Mengunggah hasil akhir ke platform","Mengedit musik dan efek visual","Menentukan ide, konsep, tujuan, dan audiens sasaran","Merekam seluruh video"],
+a:2,e:"Development menentukan ide, konsep, tujuan produk, dan audiens sasaran."
+},
+{
+q:"Pembuatan naskah, storyboard, penyiapan aset, dan flowchart dilakukan pada tahap ....",
+o:["Delivery","Production","Post-production","Pre-production"],
+a:3,e:"Pre-production merupakan tahap perencanaan detail sebelum proses produksi."
+},
+{
+q:"Proses perekaman video/audio dan pembuatan animasi dilakukan pada tahap ....",
+o:["Production","Development","Delivery","Pre-production"],
+a:0,e:"Production merupakan proses pembuatan dan pengumpulan aset secara aktif."
+},
+{
+q:"Penggabungan aset digital, editing video, sound design, dan testing termasuk tahap ....",
+o:["Development","Post-production","Pre-production","Delivery"],
+a:1,e:"Post-production mencakup penggabungan dan penyuntingan elemen multimedia."
+},
+{
+q:"Tahap terakhir metode Villamil–Molina adalah ....",
+o:["Development","Production","Delivery","Pre-production"],
+a:2,e:"Delivery adalah tahap distribusi atau penyerahan media ke platform tujuan."
+}
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+let finished = false;
+
+function startQuiz() {
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById("questionNumber").textContent =
+    `Soal ${current+1} dari ${questions.length}`;
+  document.getElementById("answeredCount").textContent =
+    `Terjawab: ${answers.filter(x=>x!==null).length}/${questions.length}`;
+  document.getElementById("progressBar").style.width =
+    `${((current+1)/questions.length)*100}%`;
+  document.getElementById("questionText").textContent =
+    `${current+1}. ${q.q}`;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  document.getElementById("feedback").classList.add("hidden");
+
+  q.o.forEach((option,index)=>{
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerHTML = `<span class="letter">${"ABCD"[index]}</span><span></span>`;
+    btn.querySelector("span:last-child").textContent = option;
+
+    if(answers[current]===index) btn.classList.add("selected");
+    btn.onclick = ()=>selectAnswer(index);
+    options.appendChild(btn);
+  });
+
+  document.getElementById("prevBtn").disabled = current===0;
+  document.getElementById("nextBtn").textContent =
+    current===questions.length-1 ? "SELESAI ✓" : "Selanjutnya →";
+}
+
+function selectAnswer(index) {
+  if(finished) return;
+  answers[current] = index;
+  renderQuestion();
+}
+
+function previousQuestion() {
+  if(current>0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if(answers[current]===null) {
+    alert("Pilih jawaban terlebih dahulu!");
+    return;
+  }
+  if(current<questions.length-1) {
+    current++;
+    renderQuestion();
+  } else {
+    const unanswered = answers.filter(x=>x===null).length;
+    if(unanswered>0) {
+      alert(`Masih ada ${unanswered} soal yang belum dijawab.`);
+      return;
+    }
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  finished = true;
+  const correct = answers.filter((a,i)=>a===questions[i].a).length;
+  const wrong = questions.length-correct;
+  const score = Math.round(correct/questions.length*100);
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("scoreValue").textContent = score;
+  document.getElementById("correctCount").textContent = correct;
+  document.getElementById("wrongCount").textContent = wrong;
+
+  let message = "Tetap semangat belajar!";
+  if(score>=90) message = "Luar biasa! Pemahamanmu sangat baik.";
+  else if(score>=80) message = "Bagus! Kamu sudah memahami banyak materi.";
+  else if(score>=70) message = "Cukup baik! Tingkatkan lagi pemahamanmu.";
+  else if(score>=60) message = "Terus belajar, kamu pasti bisa berkembang.";
+
+  document.getElementById("resultMessage").textContent = message;
+}
+
+function showReview() {
+  const review = document.getElementById("review");
+  review.classList.toggle("hidden");
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+
+  questions.forEach((q,i)=>{
+    const correct = answers[i]===q.a;
+    const item = document.createElement("div");
+    item.className = "review-item";
+    item.innerHTML = `
+      <strong>${i+1}. ${q.q}</strong>
+      <div class="${correct?'review-correct':'review-wrong'}">
+        ${correct?'Benar':'Belum tepat'}
+      </div>
+      <div>Jawaban benar: <b>${"ABCD"[q.a]}. ${q.o[q.a]}</b></div>
+      <div style="color:#9aabc3;margin-top:5px">${q.e}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  finished = false;
+  document.getElementById("review").classList.add("hidden");
+  startQuiz();
+}
+</script>
+</body>
+</html>
