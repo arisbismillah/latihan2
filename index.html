@@ -1,590 +1,1548 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kuis Kreativitas dan Inovasi | XI TKJ</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --bg:#0b1120;
-  --panel:#131e32;
-  --panel2:#1b2941;
-  --text:#edf4ff;
-  --muted:#9aabc3;
-  --cyan:#22d3ee;
-  --blue:#3b82f6;
-  --green:#22c55e;
-  --red:#f87171;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  padding:24px 15px;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  color:var(--text);
-  background:radial-gradient(circle at top,#172b49 0,#0b1120 55%);
-}
-.container {max-width:760px;margin:auto}
-header {text-align:center;margin:20px 0 28px}
-.logo {
-  display:inline-flex;
-  padding:10px 15px;
-  border:1px solid #284763;
-  border-radius:30px;
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-h1 {font-size:clamp(25px,5vw,38px);margin:17px 0 8px}
-.subtitle {color:var(--muted);font-size:14px;line-height:1.7}
-.card {
-  background:rgba(19,30,50,.96);
-  border:1px solid #263751;
-  border-radius:20px;
-  padding:25px;
-  box-shadow:0 18px 55px #0003;
-}
-.info-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:22px 0;
-}
-.info {
-  background:var(--panel2);
-  border-radius:13px;
-  padding:14px 8px;
-  text-align:center;
-}
-.info strong {display:block;font-size:20px;color:var(--cyan)}
-.info span {font-size:11px;color:var(--muted)}
-button {
-  font-family:inherit;
-  cursor:pointer;
-  border:0;
-  border-radius:12px;
-  padding:14px 18px;
-  font-weight:800;
-  transition:.2s;
-}
-button:disabled {opacity:.35;cursor:not-allowed}
-.primary {
-  width:100%;
-  color:#061522;
-  background:linear-gradient(110deg,var(--cyan),#60a5fa);
-}
-.primary:hover {filter:brightness(1.1);transform:translateY(-1px)}
-.hidden {display:none!important}
-.topline {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:13px;
-}
-.progress {
-  height:8px;
-  background:#263751;
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:25px;
-}
-.progress-bar {
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,var(--cyan),var(--blue));
-  transition:.3s;
-}
-.question {
-  font-size:19px;
-  line-height:1.65;
-  font-weight:800;
-  margin:0 0 22px;
-}
-.options {display:grid;gap:11px}
-.option {
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:13px;
-  text-align:left;
-  color:var(--text);
-  background:#1b2941;
-  border:1px solid #30435f;
-  padding:15px;
-  font-size:14px;
-  line-height:1.5;
-}
-.option:hover:not(:disabled) {border-color:var(--cyan);background:#203650}
-.option.selected {border-color:var(--cyan);background:#12384a}
-.option.correct {border-color:var(--green);background:#123b32}
-.option.wrong {border-color:var(--red);background:#48252c}
-.letter {
-  width:29px;height:29px;flex-shrink:0;
-  display:grid;place-items:center;
-  border-radius:9px;
-  background:#30435f;
-  font-weight:800;
-}
-.feedback {
-  margin-top:18px;
-  padding:15px;
-  border-radius:12px;
-  font-size:13px;
-  line-height:1.7;
-}
-.feedback.good {background:#123b32;color:#a7f3d0}
-.feedback.bad {background:#48252c;color:#fecaca}
-.navigation {
-  display:flex;
-  gap:10px;
-  margin-top:23px;
-}
-.navigation button {flex:1}
-.secondary {background:#263751;color:var(--text)}
-.result-score {
-  font-size:58px;
-  font-weight:800;
-  color:var(--cyan);
-  text-align:center;
-  margin:15px 0 5px;
-}
-.result-label {text-align:center;color:var(--muted)}
-.result-message {
-  text-align:center;
-  font-size:17px;
-  font-weight:800;
-  margin:20px 0;
-}
-.review-item {
-  border-bottom:1px solid #30435f;
-  padding:15px 0;
-  font-size:13px;
-  line-height:1.7;
-}
-.review-item:last-child {border:0}
-.review-item strong {display:block;margin-bottom:5px}
-.review-correct {color:#86efac}
-.review-wrong {color:#fca5a5}
-.footer {
-  text-align:center;
-  color:#71839d;
-  font-size:11px;
-  margin:24px 0 10px;
-}
-@media(max-width:500px) {
-  .card {padding:19px}
-  .question {font-size:17px}
-  .info-grid {gap:6px}
-  .info {padding:12px 4px}
-  .navigation {flex-wrap:wrap}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal ASAS Ganjil - Bahasa Inggris XI | SMK Banjar Asri Cimaung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom Scrollbar for Reading Passage & Nav */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
-<body>
-<div class="container">
+<body class="min-h-screen flex flex-col">
 
-<header>
-  <div class="logo">XI TKJ • BANK SOAL</div>
-  <h1>Kreativitas & Inovasi</h1>
-  <div class="subtitle">BAB I — Latihan Soal Kelas XI TKJ<br>Uji pemahamanmu melalui 40 soal pilihan ganda.</div>
-</header>
+    <!-- Header / Navbar -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-amber-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-amber-500 text-slate-900 p-2 rounded-xl font-bold shadow-sm">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
+                        ASAS Ganjil — Bahasa Inggris Kelas XI
+                    </h1>
+                    <p class="text-xs text-amber-400 font-medium">SMK Banjar Asri Cimaung • 40 Soal Pilihan Ganda</p>
+                </div>
+            </div>
+            
+            <!-- Status Pill in Header (visible during quiz) -->
+            <div id="header-progress-container" class="flex items-center space-x-3 bg-slate-800/80 px-3.5 py-1.5 rounded-full border border-slate-700">
+                <span class="text-xs text-slate-300">Terjawab:</span>
+                <span id="header-answered-count" class="text-sm font-bold text-amber-400">0 / 40</span>
+            </div>
+        </div>
+    </header>
 
-<section id="startScreen" class="card">
-  <h2>Siap menguji pemahamanmu?</h2>
-  <p class="subtitle">Kerjakan soal dengan teliti. Pilih satu jawaban yang paling tepat pada setiap nomor.</p>
-  <div class="info-grid">
-    <div class="info"><strong>40</strong><span>Jumlah soal</span></div>
-    <div class="info"><strong>A–D</strong><span>Pilihan ganda</span></div>
-    <div class="info"><strong>100</strong><span>Skor maksimal</span></div>
-  </div>
-  <button class="primary" onclick="startQuiz()">MULAI KUIS →</button>
-</section>
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- VIEW 1: INTRO / START SCREEN -->
+        <section id="view-intro" class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden fade-in mt-4">
+            <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-6 sm:p-8 text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="inline-block px-3 py-1 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold rounded-full mb-3">
+                        Simulasi Ujian Berbasis Komputer
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Latihan Soal ASAS Ganjil Bahasa Inggris</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Disusun sesuai Kisi-Kisi resmi Kelas XI SMK Banjar Asri Cimaung meliputi Expression, Vocabulary, Analytical Exposition, Procedure Text, Preposition, Phrasal Verb, dan Conjunction.
+                    </p>
+                </div>
+            </div>
 
-<section id="quizScreen" class="card hidden">
-  <div class="topline">
-    <span id="questionNumber">Soal 1 dari 40</span>
-    <span id="answeredCount">Terjawab: 0/40</span>
-  </div>
-  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-  <div id="questionText" class="question"></div>
-  <div id="options" class="options"></div>
-  <div id="feedback" class="feedback hidden"></div>
-  <div class="navigation">
-    <button class="secondary" id="prevBtn" onclick="previousQuestion()">← Sebelumnya</button>
-    <button class="primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
-  </div>
-</section>
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 flex items-start space-x-3">
+                        <div class="p-2 bg-blue-100 text-blue-700 rounded-lg">
+                            <i data-lucide="list-checks" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Jumlah Soal</p>
+                            <p class="text-base font-bold text-slate-800">40 Pilihan Ganda</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 flex items-start space-x-3">
+                        <div class="p-2 bg-amber-100 text-amber-700 rounded-lg">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Materi Kisi-Kisi</p>
+                            <p class="text-base font-bold text-slate-800">100% Sesuai Indikator</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80 flex items-start space-x-3">
+                        <div class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Hasil & Evaluasi</p>
+                            <p class="text-base font-bold text-slate-800">Skor % & Pembahasan</p>
+                        </div>
+                    </div>
+                </div>
 
-<section id="resultScreen" class="card hidden">
-  <h2 style="text-align:center">Hasil Kuis</h2>
-  <div class="result-score" id="scoreValue">0</div>
-  <div class="result-label">Nilai akhir kamu</div>
-  <div class="result-message" id="resultMessage"></div>
-  <div class="info-grid">
-    <div class="info"><strong id="correctCount">0</strong><span>Benar</span></div>
-    <div class="info"><strong id="wrongCount">0</strong><span>Salah</span></div>
-    <div class="info"><strong>40</strong><span>Total soal</span></div>
-  </div>
-  <button class="primary" onclick="showReview()">LIHAT PEMBAHASAN</button>
-  <button class="secondary" style="width:100%;margin-top:10px" onclick="restartQuiz()">ULANGI KUIS</button>
-  <div id="review" class="hidden" style="margin-top:25px">
-    <h3>Pembahasan Jawaban</h3>
-    <div id="reviewList"></div>
-  </div>
-</section>
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
+                    <h3 class="font-bold text-blue-950 flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-blue-600"></i> Petunjuk Pengerjaan:
+                    </h3>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 ml-1">
+                        <li>Bacalah teks bacaan (<em>Reading Passage</em>) dengan saksama sebelum menjawab soal yang terkait.</li>
+                        <li>Gunakan panel <strong>Navigasi Nomor Soal</strong> di sisi kanan (atau bawah pada layar HP) untuk berpindah nomor dengan cepat.</li>
+                        <li>Setelah selesai, klik tombol <strong>Selesai & Lihat Nilai</strong> untuk melihat persentase skor serta rincian nomor mana saja yang benar dan salah.</li>
+                    </ul>
+                </div>
 
-<div class="footer">Kuis Mandiri • Kreativitas dan Inovasi • XI TKJ</div>
-</div>
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+                    <label class="flex items-center space-x-2.5 cursor-pointer select-none text-sm text-slate-700">
+                        <input type="checkbox" id="shuffle-start-checkbox" class="w-4 h-4 rounded text-blue-900 focus:ring-blue-800 border-slate-300">
+                        <span>Acak urutan soal saat mulai</span>
+                    </label>
+                    <button onclick="startQuiz(false)" class="w-full sm:w-auto px-6 py-3.5 bg-blue-900 hover:bg-blue-800 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <span>Mulai Kerjakan Soal</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
 
-<script>
-const questions = [
-{
-q:"Apa yang dimaksud dengan kreativitas?",
-o:["Kemampuan menghasilkan ide baru, orisinal, dan bermanfaat","Kemampuan meniru seluruh karya orang lain","Proses menjual produk kepada konsumen","Kegiatan menggunakan teknologi tanpa tujuan"],
-a:0,e:"Kreativitas adalah kemampuan menghasilkan ide-ide baru, orisinal, dan bermanfaat."
-},
-{
-q:"Inovasi merupakan proses untuk ....",
-o:["Menyimpan ide tanpa menggunakannya","Mengubah ide kreatif menjadi solusi nyata yang bermanfaat","Menghindari perubahan dalam pekerjaan","Menyalin produk tanpa pengembangan"],
-a:1,e:"Inovasi mengubah ide kreatif menjadi solusi nyata yang memberikan manfaat."
-},
-{
-q:"Perbedaan utama kreativitas dan inovasi terletak pada ....",
-o:["Kreativitas membutuhkan uang, inovasi tidak","Kreativitas hanya untuk seni, inovasi hanya untuk teknologi","Kreativitas menghasilkan gagasan, inovasi menerapkan gagasan","Kreativitas dan inovasi tidak memiliki hubungan"],
-a:2,e:"Kreativitas merupakan tahap menghasilkan ide, sedangkan inovasi mewujudkan ide tersebut."
-},
-{
-q:"Manakah contoh kegiatan kreativitas?",
-o:["Memasarkan produk yang sudah tersedia","Menggunakan logo yang sudah terkenal","Membeli produk dari perusahaan lain","Menggambar desain logo unik untuk produk lokal"],
-a:3,e:"Membuat desain logo unik merupakan kegiatan menghasilkan gagasan baru."
-},
-{
-q:"Contoh penerapan inovasi dalam bidang kemasan adalah ....",
-o:["Menggunakan kemasan ramah lingkungan dari bahan daur ulang","Menggunakan kemasan yang sama tanpa perubahan","Menghilangkan seluruh informasi produk","Membuat kemasan tanpa memperhatikan fungsi"],
-a:0,e:"Kemasan dari bahan daur ulang merupakan contoh penerapan inovasi."
-},
-{
-q:"Kinetic typography merupakan inovasi yang menggunakan ....",
-o:["Bentuk bangunan bergerak","Teks bergerak dalam video","Tanaman yang tumbuh otomatis","Suara tanpa gambar"],
-a:1,e:"Kinetic typography adalah teks bergerak yang digunakan dalam video."
-},
-{
-q:"Tahap pertama dalam menciptakan ide inovasi adalah ....",
-o:["Melakukan pemasaran","Membuat produk akhir","Melakukan riset dan identifikasi masalah","Melakukan distribusi"],
-a:2,e:"Proses dimulai dengan riset dan identifikasi masalah atau kebutuhan."
-},
-{
-q:"Setelah menemukan masalah, tahap berikutnya dalam menciptakan ide inovasi adalah ....",
-o:["Distribusi produk","Menghentikan proses","Melakukan evaluasi akhir","Mencari inspirasi atau referensi"],
-a:3,e:"Setelah masalah diidentifikasi, kita mencari inspirasi dan referensi solusi."
-},
-{
-q:"Pengembangan ide kreatif dapat dilakukan dengan cara ....",
-o:["Mengkombinasikan ide, membuat sketsa, konsep sistem, atau mind mapping","Mengabaikan semua referensi","Langsung menjual produk","Menghentikan diskusi"],
-a:0,e:"Pengembangan ide dapat dilakukan melalui kombinasi gagasan, sketsa, konsep sistem, dan mind mapping."
-},
-{
-q:"Dalam tahap perencanaan dan perancangan inovasi, hal yang perlu ditentukan adalah ....",
-o:["Jumlah pengikut media sosial","Langkah kerja, alat dan bahan, serta waktu pengerjaan","Nama pesaing saja","Harga produk tanpa perencanaan"],
-a:1,e:"Perencanaan mencakup langkah kerja, kebutuhan alat dan bahan, serta waktu."
-},
-{
-q:"Membuat casing CPU menggunakan bahan bekas seperti kayu atau akrilik merupakan contoh ....",
-o:["Kegiatan distribusi","Penghapusan produk","Kreativitas dalam pemecahan masalah dan desain","Kegiatan administrasi"],
-a:2,e:"Membuat casing CPU dari bahan bekas adalah contoh kreativitas."
-},
-{
-q:"Mengembangkan metode pertanian agar hasilnya lebih bermanfaat termasuk contoh ....",
-o:["Kegiatan tanpa tujuan","Peniruan tanpa perubahan","Penghindaran teknologi","Penerapan inovasi"],
-a:3,e:"Pengembangan metode untuk menghasilkan manfaat merupakan penerapan inovasi."
-},
-{
-q:"Kreativitas disebut sebagai langkah awal, sedangkan inovasi disebut sebagai ....",
-o:["Langkah lanjutan untuk mewujudkan ide menjadi nyata","Kegiatan yang tidak berhubungan","Proses menghilangkan gagasan","Kegiatan yang hanya menghasilkan teori"],
-a:0,e:"Inovasi merupakan langkah lanjutan yang menerapkan ide kreatif."
-},
-{
-q:"Menurut materi, tokoh yang menulis karya Productive Thinking adalah ....",
-o:["Edward de Bono","Max Wertheimer","Oriel Villamil","Louis Molina"],
-a:1,e:"Productive Thinking merupakan karya Max Wertheimer."
-},
-{
-q:"Menurut ringkasan materi Rollo May, kreativitas dahulu sering diabaikan karena dianggap ....",
-o:["Terlalu mudah dipelajari","Hanya berkaitan dengan bisnis","Tidak ilmiah dan misterius","Tidak membutuhkan pengalaman"],
-a:2,e:"Materi menjelaskan bahwa kreativitas dahulu dianggap tidak ilmiah, misterius, dan rumit."
-},
-{
-q:"Menurut materi Carballo & McLaughlin (2012), inovasi dapat dipahami melalui ....",
-o:["Jumlah alat yang dimiliki seseorang","Harga sebuah produk saja","Pendapat perusahaan saja","Persepsi dan pengalaman individu terhadap hal baru"],
-a:3,e:"Inovasi dapat dipahami dari sudut pandang dan pengalaman setiap individu."
-},
-{
-q:"Menurut Kabukcu (2015), kreativitas dan inovasi sangat penting dalam ....",
-o:["Keberhasilan kewirausahaan","Menghindari persaingan dengan diam","Mengurangi seluruh kegiatan bisnis","Menghilangkan kebutuhan konsumen"],
-a:0,e:"Kreativitas dan inovasi berperan penting dalam keberhasilan kewirausahaan."
-},
-{
-q:"Tiga komponen utama kreativitas adalah ....",
-o:["Modal, keuntungan, dan pemasaran","Keahlian, motivasi, dan keterampilan berpikir kreatif","Teknologi, internet, dan komputer","Kecepatan, kekuatan, dan ketahanan"],
-a:1,e:"Tiga komponen kreativitas adalah keahlian, motivasi, dan keterampilan berpikir kreatif."
-},
-{
-q:"Motivasi intrinsik berasal dari ....",
-o:["Tekanan orang lain","Hadiah dari perusahaan","Dorongan dari dalam diri sendiri","Ancaman dari lingkungan"],
-a:2,e:"Motivasi intrinsik berasal dari dalam diri, seperti rasa ingin tahu dan kepuasan pribadi."
-},
-{
-q:"Manakah contoh motivasi ekstrinsik?",
-o:["Rasa ingin tahu pribadi","Kepuasan saat belajar","Keinginan mengembangkan kemampuan","Mendapatkan hadiah atau pujian dari orang lain"],
-a:3,e:"Hadiah dan pujian merupakan contoh motivasi dari luar atau ekstrinsik."
-},
-{
-q:"Growth mindset adalah pola pikir yang meyakini bahwa kemampuan dapat ....",
-o:["Terus berkembang melalui kerja keras dan dedikasi","Tidak berubah sejak lahir","Berkembang tanpa proses belajar","Diperoleh hanya melalui hadiah"],
-a:0,e:"Growth mindset percaya kemampuan dapat berkembang melalui kerja keras dan dedikasi."
-},
-{
-q:"Seseorang yang memiliki growth mindset akan menganggap kegagalan sebagai ....",
-o:["Bukti bahwa dirinya tidak mampu","Bagian dari proses belajar","Alasan untuk berhenti mencoba","Hal yang harus selalu dihindari"],
-a:1,e:"Dalam growth mindset, kegagalan merupakan bagian dari proses."
-},
-{
-q:"Salah satu manfaat growth mindset adalah ....",
-o:["Menghindari tantangan","Menolak kritik","Melihat masalah sebagai tantangan yang harus diselesaikan","Tidak mau mempelajari hal baru"],
-a:2,e:"Growth mindset membantu seseorang melihat masalah sebagai tantangan."
-},
-{
-q:"Sikap yang mencerminkan growth mindset dalam kehidupan sehari-hari adalah ....",
-o:["Menolak masukan orang lain","Takut mencoba hal baru","Menyalahkan orang lain saat gagal","Menghargai kritik dan terus belajar"],
-a:3,e:"Menghargai kritik dan terus belajar merupakan penerapan growth mindset."
-},
-{
-q:"Apa tujuan utama Design Thinking?",
-o:["Memahami kebutuhan pengguna dan menemukan solusi kreatif","Membuat produk tanpa mengetahui kebutuhan pengguna","Mengurangi komunikasi dengan pengguna","Mengutamakan keuntungan tanpa melihat masalah"],
-a:0,e:"Design Thinking berpusat pada manusia dan kebutuhan pengguna."
-},
-{
-q:"Tahap Empathize dalam Design Thinking bertujuan untuk ....",
-o:["Mempublikasikan produk","Memahami perasaan, pikiran, dan tindakan pengguna","Membuat laporan keuangan","Menentukan harga jual"],
-a:1,e:"Empathize dilakukan untuk memahami pengguna secara mendalam."
-},
-{
-q:"Affinity mapping digunakan untuk ....",
-o:["Membuat animasi 3D","Menghitung biaya produksi","Mengelompokkan hasil riset ke dalam pola","Mempublikasikan produk"],
-a:2,e:"Affinity mapping membantu mengelompokkan hasil riset agar lebih mudah dipahami."
-},
-{
-q:"Tahap Define dalam Design Thinking berfungsi untuk ....",
-o:["Menguji produk akhir","Membuat desain kemasan","Membagikan produk kepada pengguna","Mengidentifikasi masalah utama pengguna"],
-a:3,e:"Define menggabungkan hasil riset untuk menentukan masalah utama."
-},
-{
-q:"Teknik Crazy Eight dilakukan dengan cara ....",
-o:["Membuat delapan ide secara cepat","Menguji delapan produk akhir","Membuat delapan laporan keuangan","Mewawancarai delapan perusahaan"],
-a:0,e:"Crazy Eight merupakan teknik menghasilkan delapan ide dengan cepat."
-},
-{
-q:"Tahap Prototype adalah tahap untuk ....",
-o:["Menghapus ide yang telah dibuat","Membuat contoh awal dari solusi","Mempublikasikan produk secara luas","Menghentikan pengembangan"],
-a:1,e:"Prototype merupakan contoh awal solusi yang akan dikembangkan."
-},
-{
-q:"Low fidelity prototype biasanya berbentuk ....",
-o:["Produk akhir yang sudah dipasarkan","Aplikasi yang sudah sepenuhnya selesai","Sketsa sederhana di atas kertas","Produk yang telah didistribusikan"],
-a:2,e:"Low fidelity adalah prototipe sederhana, misalnya sketsa di kertas."
-},
-{
-q:"Tahap Test dilakukan dengan tujuan ....",
-o:["Menentukan struktur organisasi","Menghapus semua masukan","Menjual produk kepada konsumen","Menguji prototype dan memperoleh feedback pengguna"],
-a:3,e:"Test menguji prototipe untuk memperoleh masukan dari pengguna."
-},
-{
-q:"Tahap Implement dalam Design Thinking berarti ....",
-o:["Menerapkan solusi dalam praktik nyata","Mencari masalah dari awal","Membuat delapan ide","Mengelompokkan hasil riset"],
-a:0,e:"Implement merupakan tahap menerapkan solusi agar memberi manfaat langsung."
-},
-{
-q:"Metode Villamil–Molina merupakan kerangka kerja untuk mengembangkan ....",
-o:["Perangkat keras jaringan saja","Perangkat lunak multimedia","Sistem operasi komputer saja","Perangkat listrik rumah tangga"],
-a:1,e:"Metode Villamil–Molina digunakan dalam pengembangan perangkat lunak multimedia."
-},
-{
-q:"Tokoh yang memperkenalkan metode Villamil–Molina adalah ....",
-o:["Edward de Bono dan Max Wertheimer","Rollo May dan Kabukcu","Oriel Villamil dan Louis Molina","Carballo dan McLaughlin"],
-a:2,e:"Metode ini diperkenalkan oleh Oriel Villamil dan Louis Molina."
-},
-{
-q:"Dalam struktur organisasi pengembang multimedia, pimpinan tertinggi adalah ....",
-o:["Script Writer","Programmer Komputer","Spesialis Digital Audio","Manajer Produksi"],
-a:3,e:"Manajer Produksi merupakan pimpinan tertinggi dalam struktur organisasi."
-},
-{
-q:"Script Writer, Text Editor, dan Desainer Instruksional termasuk divisi ....",
-o:["Spesialis Konten","Spesialis Audiovisual","Arsitek Multimedia","Manajer Produksi"],
-a:0,e:"Ketiga pekerjaan tersebut termasuk dalam divisi Spesialis Konten."
-},
-{
-q:"Programmer Komputer berada dalam divisi ....",
-o:["Spesialis Konten","Arsitek Multimedia","Spesialis Audiovisual","Manajer Produksi"],
-a:1,e:"Programmer Komputer merupakan bagian dari Arsitek Multimedia."
-},
-{
-q:"Tahap Development dalam metode Villamil–Molina berisi kegiatan ....",
-o:["Mengunggah hasil akhir ke platform","Mengedit musik dan efek visual","Menentukan ide, konsep, tujuan, dan audiens sasaran","Merekam seluruh video"],
-a:2,e:"Development menentukan ide, konsep, tujuan produk, dan audiens sasaran."
-},
-{
-q:"Pembuatan naskah, storyboard, penyiapan aset, dan flowchart dilakukan pada tahap ....",
-o:["Delivery","Production","Post-production","Pre-production"],
-a:3,e:"Pre-production merupakan tahap perencanaan detail sebelum proses produksi."
-},
-{
-q:"Proses perekaman video/audio dan pembuatan animasi dilakukan pada tahap ....",
-o:["Production","Development","Delivery","Pre-production"],
-a:0,e:"Production merupakan proses pembuatan dan pengumpulan aset secara aktif."
-},
-{
-q:"Penggabungan aset digital, editing video, sound design, dan testing termasuk tahap ....",
-o:["Development","Post-production","Pre-production","Delivery"],
-a:1,e:"Post-production mencakup penggabungan dan penyuntingan elemen multimedia."
-},
-{
-q:"Tahap terakhir metode Villamil–Molina adalah ....",
-o:["Development","Production","Delivery","Pre-production"],
-a:2,e:"Delivery adalah tahap distribusi atau penyerahan media ke platform tujuan."
-}
-];
+        <!-- VIEW 2: QUIZ INTERFACE -->
+        <section id="view-quiz" class="hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Left Column: Reading Passage & Question Card (8 cols) -->
+                <div class="lg:col-span-8 space-y-5">
+                    
+                    <!-- Optional Reading Passage Box -->
+                    <div id="passage-container" class="hidden bg-amber-50/60 border border-amber-200/90 rounded-2xl p-5 sm:p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-200/70">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-200/60 px-2.5 py-1 rounded-md">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                <span id="passage-badge">Reading Text</span>
+                            </span>
+                            <button onclick="togglePassageSize()" id="toggle-passage-btn" class="text-xs font-medium text-amber-800 hover:text-amber-950 underline">
+                                Perkecil Teks
+                            </button>
+                        </div>
+                        <div id="passage-content" class="text-sm sm:text-[15px] leading-relaxed text-slate-800 space-y-3 max-h-80 overflow-y-auto pr-2">
+                            <!-- Injected Passage HTML -->
+                        </div>
+                    </div>
 
-let current = 0;
-let answers = new Array(questions.length).fill(null);
-let finished = false;
+                    <!-- Question Box -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                        <!-- Top Meta -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <span id="question-number-badge" class="bg-blue-950 text-white text-sm font-bold px-3.5 py-1.5 rounded-lg">
+                                    Soal No. 1
+                                </span>
+                                <span id="question-topic-badge" class="bg-slate-100 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200">
+                                    Giving Opinion
+                                </span>
+                            </div>
+                            <span id="question-status-tag" class="text-xs font-medium text-slate-400">
+                                Belum dijawab
+                            </span>
+                        </div>
 
-function startQuiz() {
-  document.getElementById("startScreen").classList.add("hidden");
-  document.getElementById("resultScreen").classList.add("hidden");
-  document.getElementById("quizScreen").classList.remove("hidden");
-  renderQuestion();
-}
+                        <!-- Question Text -->
+                        <div id="question-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+                            <!-- Injected Question -->
+                        </div>
 
-function renderQuestion() {
-  const q = questions[current];
-  document.getElementById("questionNumber").textContent =
-    `Soal ${current+1} dari ${questions.length}`;
-  document.getElementById("answeredCount").textContent =
-    `Terjawab: ${answers.filter(x=>x!==null).length}/${questions.length}`;
-  document.getElementById("progressBar").style.width =
-    `${((current+1)/questions.length)*100}%`;
-  document.getElementById("questionText").textContent =
-    `${current+1}. ${q.q}`;
+                        <!-- Options List -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- Injected Options A-E -->
+                        </div>
 
-  const options = document.getElementById("options");
-  options.innerHTML = "";
-  document.getElementById("feedback").classList.add("hidden");
+                        <!-- Navigation Buttons -->
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium text-sm flex items-center gap-2 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                <span>Sebelumnya</span>
+                            </button>
 
-  q.o.forEach((option,index)=>{
-    const btn = document.createElement("button");
-    btn.className = "option";
-    btn.innerHTML = `<span class="letter">${"ABCD"[index]}</span><span></span>`;
-    btn.querySelector("span:last-child").textContent = option;
+                            <button id="btn-clear" onclick="clearCurrentAnswer()" class="px-3 py-2 text-xs font-medium text-slate-500 hover:text-red-600 transition">
+                                Hapus Pilihan
+                            </button>
 
-    if(answers[current]===index) btn.classList.add("selected");
-    btn.onclick = ()=>selectAnswer(index);
-    options.appendChild(btn);
-  });
+                            <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-medium text-sm flex items-center gap-2 transition shadow-sm">
+                                <span>Selanjutnya</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-  document.getElementById("prevBtn").disabled = current===0;
-  document.getElementById("nextBtn").textContent =
-    current===questions.length-1 ? "SELESAI ✓" : "Selanjutnya →";
-}
+                <!-- Right Column: Question Grid Navigation & Submit (4 cols) -->
+                <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                            <i data-lucide="grid" class="w-4 h-4 text-blue-900"></i>
+                            Navigasi Nomor Soal
+                        </h3>
+                        <span id="nav-progress-pct" class="text-xs font-bold text-blue-900 bg-blue-50 px-2.5 py-1 rounded-md">0%</span>
+                    </div>
 
-function selectAnswer(index) {
-  if(finished) return;
-  answers[current] = index;
-  renderQuestion();
-}
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-4">
+                        <div id="nav-progress-bar" class="bg-blue-900 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
 
-function previousQuestion() {
-  if(current>0) {
-    current--;
-    renderQuestion();
-  }
-}
+                    <!-- Grid 1-40 -->
+                    <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto p-1">
+                        <!-- Injected Number Buttons -->
+                    </div>
 
-function nextQuestion() {
-  if(answers[current]===null) {
-    alert("Pilih jawaban terlebih dahulu!");
-    return;
-  }
-  if(current<questions.length-1) {
-    current++;
-    renderQuestion();
-  } else {
-    const unanswered = answers.filter(x=>x===null).length;
-    if(unanswered>0) {
-      alert(`Masih ada ${unanswered} soal yang belum dijawab.`);
-      return;
-    }
-    finishQuiz();
-  }
-}
+                    <!-- Legend -->
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-blue-900 inline-block"></span> Aktif
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Dijawab
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+                        </div>
+                    </div>
 
-function finishQuiz() {
-  finished = true;
-  const correct = answers.filter((a,i)=>a===questions[i].a).length;
-  const wrong = questions.length-correct;
-  const score = Math.round(correct/questions.length*100);
+                    <!-- Finish Button -->
+                    <button onclick="attemptFinishQuiz()" class="mt-5 w-full py-3 px-4 bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>Selesai & Lihat Nilai</span>
+                    </button>
+                </aside>
 
-  document.getElementById("quizScreen").classList.add("hidden");
-  document.getElementById("resultScreen").classList.remove("hidden");
-  document.getElementById("scoreValue").textContent = score;
-  document.getElementById("correctCount").textContent = correct;
-  document.getElementById("wrongCount").textContent = wrong;
+            </div>
+        </section>
 
-  let message = "Tetap semangat belajar!";
-  if(score>=90) message = "Luar biasa! Pemahamanmu sangat baik.";
-  else if(score>=80) message = "Bagus! Kamu sudah memahami banyak materi.";
-  else if(score>=70) message = "Cukup baik! Tingkatkan lagi pemahamanmu.";
-  else if(score>=60) message = "Terus belajar, kamu pasti bisa berkembang.";
+        <!-- VIEW 3: RESULTS & REVIEW SCREEN -->
+        <section id="view-result" class="hidden fade-in space-y-6">
+            
+            <!-- Score Summary Banner -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold">Hasil Evaluasi Latihan Soal ASAS</h2>
+                        <p class="text-slate-300 text-xs sm:text-sm">Bahasa Inggris Kelas XI — SMK Banjar Asri Cimaung</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="restartQuiz(false)" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Ulangi Latihan</span>
+                        </button>
+                        <button onclick="restartQuiz(true)" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition flex items-center gap-1.5">
+                            <i data-lucide="shuffle" class="w-4 h-4"></i>
+                            <span>Acak & Ulangi</span>
+                        </button>
+                    </div>
+                </div>
 
-  document.getElementById("resultMessage").textContent = message;
-}
+                <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <!-- Circular Percentage Gauge -->
+                    <div class="md:col-span-4 flex flex-col items-center justify-center text-center p-4 bg-slate-50 rounded-2xl border border-slate-200/80">
+                        <div class="relative w-36 h-36 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="12" />
+                                <circle id="score-circle-progress" cx="60" cy="60" r="52" fill="none" stroke="#1e3a8a" stroke-width="12"
+                                    stroke-dasharray="326.72" stroke-dashoffset="326.72" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span id="result-percentage" class="text-3xl font-extrabold text-slate-900">0%</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Nilai Akhir</span>
+                            </div>
+                        </div>
+                        <div id="result-grade-badge" class="mt-3 px-4 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900">
+                            Predikat
+                        </div>
+                    </div>
 
-function showReview() {
-  const review = document.getElementById("review");
-  review.classList.toggle("hidden");
-  const list = document.getElementById("reviewList");
-  list.innerHTML = "";
+                    <!-- Stats Breakdown -->
+                    <div class="md:col-span-8 space-y-4">
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+                                <div class="inline-flex p-2 bg-emerald-100 text-emerald-700 rounded-lg mb-1">
+                                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                                </div>
+                                <p id="result-correct-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</p>
+                                <p class="text-xs font-semibold text-emerald-800">Jawaban Benar</p>
+                            </div>
 
-  questions.forEach((q,i)=>{
-    const correct = answers[i]===q.a;
-    const item = document.createElement("div");
-    item.className = "review-item";
-    item.innerHTML = `
-      <strong>${i+1}. ${q.q}</strong>
-      <div class="${correct?'review-correct':'review-wrong'}">
-        ${correct?'Benar':'Belum tepat'}
-      </div>
-      <div>Jawaban benar: <b>${"ABCD"[q.a]}. ${q.o[q.a]}</b></div>
-      <div style="color:#9aabc3;margin-top:5px">${q.e}</div>
-    `;
-    list.appendChild(item);
-  });
-}
+                            <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-center">
+                                <div class="inline-flex p-2 bg-rose-100 text-rose-700 rounded-lg mb-1">
+                                    <i data-lucide="x-circle" class="w-5 h-5"></i>
+                                </div>
+                                <p id="result-wrong-count" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</p>
+                                <p class="text-xs font-semibold text-rose-800">Jawaban Salah</p>
+                            </div>
 
-function restartQuiz() {
-  current = 0;
-  answers = new Array(questions.length).fill(null);
-  finished = false;
-  document.getElementById("review").classList.add("hidden");
-  startQuiz();
-}
-</script>
+                            <div class="bg-slate-100 border border-slate-200 rounded-xl p-4 text-center">
+                                <div class="inline-flex p-2 bg-slate-200 text-slate-700 rounded-lg mb-1">
+                                    <i data-lucide="minus-circle" class="w-5 h-5"></i>
+                                </div>
+                                <p id="result-unanswered-count" class="text-2xl sm:text-3xl font-extrabold text-slate-700">0</p>
+                                <p class="text-xs font-semibold text-slate-600">Tidak Dijawab</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Summary Pill Map of Correct & Wrong Numbers -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                            <p class="text-xs font-bold text-slate-700 mb-2.5 flex items-center justify-between">
+                                <span>Peta Status Jawaban (Klik nomor untuk melompat ke pembahasan):</span>
+                                <span class="text-[11px] font-normal text-slate-500">Hijau = Benar | Merah = Salah/Kosong</span>
+                            </p>
+                            <div id="result-mini-map" class="flex flex-wrap gap-1.5">
+                                <!-- Injected status pills 1-40 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar & Detailed Answer Review -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Rincian Jawaban & Pembahasan</h3>
+                        <p class="text-xs text-slate-500">Periksa kembali jawaban Anda beserta kunci jawaban dan penjelasannya.</p>
+                    </div>
+                    
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="review-filters">
+                        <button onclick="filterReview('all')" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-900 text-white transition">
+                            Semua Soal (40)
+                        </button>
+                        <button onclick="filterReview('correct')" data-filter="correct" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+                            Benar (<span id="filter-count-correct">0</span>)
+                        </button>
+                        <button onclick="filterReview('wrong')" data-filter="wrong" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition">
+                            Salah / Kosong (<span id="filter-count-wrong">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Review Cards List -->
+                <div id="review-list-container" class="mt-6 space-y-5">
+                    <!-- Injected detailed review cards -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal (No native alert/confirm) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+            <div class="flex items-start space-x-3.5">
+                <div id="modal-icon-box" class="p-2.5 bg-amber-100 text-amber-600 rounded-xl shrink-0">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 id="modal-title" class="text-lg font-bold text-slate-900">Konfirmasi Selesai</h3>
+                    <p id="modal-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        Apakah Anda yakin ingin mengakhiri latihan dan melihat hasil nilai?
+                    </p>
+                </div>
+            </div>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+                    Periksa Lagi
+                </button>
+                <button onclick="finishQuiz()" class="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-sm transition">
+                    Ya, Lihat Nilai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            Latihan Soal ASAS Ganjil Bahasa Inggris Kelas XI • SMK Banjar Asri Cimaung
+        </div>
+    </footer>
+
+    <!-- Application Data & Logic -->
+    <script>
+        // =========================================================================
+        // 1. READING PASSAGES DATA (Teks Bacaan untuk soal yang membutuhkan bacaan)
+        // =========================================================================
+        const passages = {
+            cars: {
+                title: "Analytical Exposition Text — The Impact of Cars (Soal No. 8 – 14)",
+                content: `
+                    <h4 class="font-bold text-base text-slate-900">Should Cars Be Banned in Big Cities?</h4>
+                    <p>Cars should be banned in the city. As we all know, cars create pollution, and cause a lot of road deaths and other accidents.</p>
+                    <p>Firstly, cars, as we all know, contribute to most of the pollution in the world. Cars emit a deadly gas that causes illnesses such as bronchitis, lung cancer, and 'triggers' off asthma. Some of these illnesses are so bad that people can die from them.</p>
+                    <p>Secondly, the city is very busy. Pedestrians wander everywhere and cars commonly hit pedestrians in the city, which causes them to die. Cars today are our roads' biggest killers.</p>
+                    <p>Thirdly, cars are very noisy. If you live in the city, you may find it hard to sleep at night, or concentrate on your homework, and especially talk to someone.</p>
+                    <p>In conclusion, cars should be banned from the city for the reasons listed above.</p>
+                `
+            },
+            seabank: {
+                title: "Procedure Text — How to Open a SeaBank Account (Soal No. 15 – 20)",
+                content: `
+                    <h4 class="font-bold text-base text-slate-900">How to Register a SeaBank Account</h4>
+                    <p><strong>Goal:</strong> To guide new users in opening a digital savings account on the SeaBank application quickly and safely.</p>
+                    <p><strong>Requirements:</strong> A smartphone with internet connection, an active Indonesian phone number, and an original e-KTP.</p>
+                    <p><strong>Steps & Estimated Duration:</strong></p>
+                    <div class="overflow-x-auto my-2">
+                        <table class="min-w-full text-xs border border-amber-300 bg-white rounded-lg">
+                            <thead class="bg-amber-100 text-amber-950">
+                                <tr>
+                                    <th class="px-3 py-1.5 border border-amber-300 text-left">Step</th>
+                                    <th class="px-3 py-1.5 border border-amber-300 text-left">Activity</th>
+                                    <th class="px-3 py-1.5 border border-amber-300 text-left">Estimated Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="px-3 py-1.5 border border-amber-200 font-semibold">1</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">Download SeaBank app and verify your phone number via OTP.</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">2 minutes</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5 border border-amber-200 font-semibold">2</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">Take a clear photo of your original e-KTP and fill in personal data.</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">4 minutes</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5 border border-amber-200 font-semibold">3</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">Complete facial verification (selfie) in a bright room.</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">2 minutes</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5 border border-amber-200 font-semibold">4</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">Create a strong password and 6-digit PIN, then wait for system approval.</td>
+                                    <td class="px-3 py-1.5 border border-amber-200">7 minutes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs italic text-slate-700"><strong>Security Instruction:</strong> Never share your OTP code, password, or PIN with anyone! If your account has not been approved after 24 hours, contact SeaBank Customer Service via live chat or call center.</p>
+                `
+            },
+            jetflash: {
+                title: "Procedure Text — Connecting JetFlash USB Drive (Soal No. 27 – 31)",
+                content: `
+                    <h4 class="font-bold text-base text-slate-900">How to Connect and Safely Remove Your JetFlash USB Drive</h4>
+                    <ol class="list-decimal list-inside space-y-1.5">
+                        <li>Inspect the JetFlash USB connector first. If it is dusty or dirty, clean it gently using a dry, soft cloth before plugging it in.</li>
+                        <li>Insert the JetFlash firmly into an available USB port on your computer. Do not force it upside down.</li>
+                        <li>Wait until the computer detects the device and displays the Removable Disk folder.</li>
+                        <li>Transfer or manage your files as needed.</li>
+                    </ol>
+                    <div class="mt-2 p-3 bg-amber-100/80 border-l-4 border-amber-600 rounded-r-lg text-xs">
+                        <strong>Important Note:</strong> Always click the <em>"Safely Remove Hardware and Eject Media"</em> icon on the taskbar before unplugging the JetFlash. Pulling it out directly while data is being transferred can corrupt your files and permanently damage the memory chip.
+                    </div>
+                `
+            },
+            smoking: {
+                title: "Analytical Exposition Text — Smoking in Restaurants (Soal No. 32 – 37)",
+                content: `
+                    <h4 class="font-bold text-base text-slate-900">Why Smoking Should Be Banned in Restaurants</h4>
+                    <p><strong>(Introduction)</strong> Smoking in restaurants is just not disturbing. It must not be allowed because it is rude, harmful to others, and dangerous for the smokers themselves.</p>
+                    <p><strong>(Arguments)</strong> Firstly, smoking in a restaurant is impolite. The smell of the smoke affects all people and can turn them off their food. People pay to taste good food and not to be put off by foul-smelling smoke.</p>
+                    <p>Another reason is that it is dangerous to health. Second-hand smoke inhaled by non-smokers causes serious respiratory diseases and heart problems. Furthermore, cigarette ash and butts can contaminate food and create fire hazards.</p>
+                    <p><strong>(Conclusion)</strong> In conclusion, smoking in restaurants should be strictly prohibited for those strong reasons.</p>
+                `
+            }
+        };
+
+        // =========================================================================
+        // 2. COMPLETE 40 QUESTIONS BANK (100% Aligned with Kisi-Kisi 1 - 40)
+        // =========================================================================
+        const questionsData = [
+            {
+                id: 1,
+                topic: "Giving Opinion",
+                passageKey: null,
+                question: "Read the situation below:<br><em>Rama saw some senior students mocking and taking lunch money from a new tenth-grader behind the school canteen. He felt very upset about the bullying incident.</em><br><br>What is the most appropriate expression of opinion for Rama to say?",
+                options: [
+                    "In my opinion, bullying is totally unacceptable and must be reported to the teachers immediately.",
+                    "I think the tenth-grader should just give his money every day to avoid trouble.",
+                    "From my point of view, mocking new students is a fun tradition in high school.",
+                    "I believe we should ignore them because it is none of our business.",
+                    "As far as I know, the canteen food is too expensive for new students."
+                ],
+                answer: 0,
+                explanation: "Ungkapan pendapat (Giving Opinion) yang tepat terhadap tindakan bullying di sekolah adalah mengecam perilaku tersebut ('In my opinion, bullying is totally unacceptable...') dan menyarankan pelaporan kepada guru."
+            },
+            {
+                id: 2,
+                topic: "Giving Suggestion",
+                passageKey: null,
+                question: "Dina looks stressed because she doesn't understand how to solve the Mathematics assignment that must be submitted tomorrow morning. What is the best suggestion you can give to Dina?",
+                options: [
+                    "You had better copy your friend's homework before the class starts.",
+                    "Why don't you ask Mr. Budi or study together with our study group this afternoon?",
+                    "If I were you, I would skip the Mathematics class tomorrow.",
+                    "You should throw away your math book and play video games.",
+                    "I suggest that you forget about the assignment and sleep early."
+                ],
+                answer: 1,
+                explanation: "Ungkapan saran (Giving Suggestion) yang konstruktif untuk teman yang kesulitan tugas Matematika adalah mengajaknya bertanya kepada guru atau belajar kelompok ('Why don't you ask Mr. Budi or study together...')."
+            },
+            {
+                id: 3,
+                topic: "Agreement and Disagreement",
+                passageKey: null,
+                question: "<strong>Andi:</strong> \"I strongly believe that keeping our classroom clean makes us more comfortable and focused during lessons.\"<br><strong>Sari:</strong> \"___________ A clean environment definitely boosts our learning mood.\"",
+                options: [
+                    "I totally disagree with you.",
+                    "I don't think that is a good idea.",
+                    "I couldn't agree more.",
+                    "That's completely wrong.",
+                    "I am not sure about that."
+                ],
+                answer: 2,
+                explanation: "'I couldn't agree more' adalah ungkapan persetujuan kuat (Strong Agreement) yang berarti 'Saya sangat setuju', cocok dengan kalimat lanjutannya yang mendukung kebersihan kelas."
+            },
+            {
+                id: 4,
+                topic: "Giving Opinion",
+                passageKey: null,
+                question: "SMK Banjar Asri Cimaung strictly enforces school discipline rules, such as arriving before 07:00 AM and wearing complete uniforms. Which sentence expresses a positive opinion about this rule?",
+                options: [
+                    "I personally think that strict discipline rules train students to be responsible and ready for the workplace.",
+                    "In my view, coming on time is useless for vocational high school students.",
+                    "I feel that wearing a complete uniform limits students' creativity.",
+                    "To be honest, school rules only make students feel bored at school.",
+                    "I don't care whether students come late or wear proper uniforms."
+                ],
+                answer: 0,
+                explanation: "Pendapat yang tepat dan mendukung penerapan kedisiplinan sekolah SMK adalah bahwa aturan tersebut melatih tanggung jawab dan kesiapan kerja ('I personally think that strict discipline rules train students...')."
+            },
+            {
+                id: 5,
+                topic: "Vocabulary – Antonym",
+                passageKey: null,
+                question: "Read the short text:<br><em>\"Sinta felt very <strong>happy</strong> when she won the first prize in the English speech contest. However, her rival, Maya, looked very _______ after losing the competition.\"</em><br><br>What is the best antonym for the bold word based on the context?",
+                options: [
+                    "Cheerful",
+                    "Delighted",
+                    "Disappointed",
+                    "Excited",
+                    "Proud"
+                ],
+                answer: 2,
+                explanation: "Kata 'happy' (senang/bahagia) memiliki lawan kata (antonym) yang sesuai konteks kekalahan dalam lomba yaitu 'disappointed' (kecewa/sedih)."
+            },
+            {
+                id: 6,
+                topic: "Vocabulary – Antonym",
+                passageKey: null,
+                question: "Read the story:<br><em>\"Rizky was repairing his motorcycle's flat tire in the workshop. First, he lifted the motorcycle frame <strong>up</strong> using a jack stand. After replacing the inner tube, he carefully lowered the motorcycle _______ to the floor.\"</em><br><br>Which word is the correct antonym of 'up' to complete the sentence?",
+                options: [
+                    "High",
+                    "Above",
+                    "Over",
+                    "Down",
+                    "Forward"
+                ],
+                answer: 3,
+                explanation: "Lawan kata (antonym) dari 'up' (ke atas) saat menurunkan sepeda motor kembali ke lantai ('lowered the motorcycle ... to the floor') adalah 'down' (ke bawah)."
+            },
+            {
+                id: 7,
+                topic: "Vocabulary – Synonym",
+                passageKey: null,
+                question: "<em>\"During the robotics club meeting, the students worked together to <strong>create</strong> a simple line-follower robot from recycled components.\"</em><br><br>The underlined/bold word 'create' has the closest meaning (synonym) to ...",
+                options: [
+                    "Destroy",
+                    "Build",
+                    "Break",
+                    "Remove",
+                    "Cancel"
+                ],
+                answer: 1,
+                explanation: "Sinonim (persamaan makna) kata 'create' (membuat/menciptakan) dalam konteks merakit robot sederhana adalah 'build' (membangun/membuat)."
+            },
+            {
+                id: 8,
+                topic: "Analytical Exposition Text",
+                passageKey: "cars",
+                question: "Based on the text above (<em>Should Cars Be Banned in Big Cities?</em>), what type of text is it?",
+                options: [
+                    "Narrative Text",
+                    "Procedure Text",
+                    "Descriptive Text",
+                    "Analytical Exposition Text",
+                    "Recount Text"
+                ],
+                answer: 3,
+                explanation: "Teks tersebut memiliki struktur Thesis (paragraf 1), Arguments (paragraf 2–4: firstly, secondly, thirdly), dan Reiteration (paragraf 5: In conclusion), yang merupakan ciri khas Analytical Exposition Text."
+            },
+            {
+                id: 9,
+                topic: "Analytical Exposition Text",
+                passageKey: "cars",
+                question: "According to the text, what diseases are caused by the deadly gas emitted by cars?",
+                options: [
+                    "Diabetes, stroke, and high blood pressure",
+                    "Bronchitis, lung cancer, and asthma",
+                    "Dengue fever, malaria, and typhoid",
+                    "Migraine, insomnia, and hearing loss",
+                    "Skin irritation, eye strain, and flu"
+                ],
+                answer: 1,
+                explanation: "Informasi tersurat pada paragraf kedua menyebutkan: 'Cars emit a deadly gas that causes illnesses such as bronchitis, lung cancer, and triggers off asthma.'"
+            },
+            {
+                id: 10,
+                topic: "Simple Present Tense",
+                passageKey: "cars",
+                question: "Look at the sentences in the text: <em>\"Cars create pollution\"</em>, <em>\"Cars emit a deadly gas\"</em>, and <em>\"Pedestrians wander everywhere\"</em>. What tense is predominantly used in the Analytical Exposition text?",
+                options: [
+                    "Simple Past Tense",
+                    "Present Continuous Tense",
+                    "Simple Present Tense",
+                    "Future Perfect Tense",
+                    "Past Continuous Tense"
+                ],
+                answer: 2,
+                explanation: "Teks Analytical Exposition memaparkan fakta dan argumen umum saat ini sehingga dominan menggunakan Simple Present Tense (Subject + Verb 1/s/es)."
+            },
+            {
+                id: 11,
+                topic: "Generic Structure",
+                passageKey: "cars",
+                question: "Which paragraph represents the <strong>Reiteration</strong> (penegasan ulang) of the Analytical Exposition text above?",
+                options: [
+                    "Paragraph 1: \"Cars should be banned in the city...\"",
+                    "Paragraph 2: \"Firstly, cars, as we all know, contribute...\"",
+                    "Paragraph 3: \"Secondly, the city is very busy...\"",
+                    "Paragraph 4: \"Thirdly, cars are very noisy...\"",
+                    "Paragraph 5: \"In conclusion, cars should be banned from the city for the reasons listed above.\""
+                ],
+                answer: 4,
+                explanation: "Reiteration adalah bagian penutup yang menegaskan kembali posisi/pendapat penulis di akhir teks, ditandai dengan frasa 'In conclusion...' pada paragraf ke-5."
+            },
+            {
+                id: 12,
+                topic: "Social Function",
+                passageKey: "cars",
+                question: "What is the social function (purpose) of writing the text <em>\"Should Cars Be Banned in Big Cities?\"</em>?",
+                options: [
+                    "To entertain the readers with a story about city traffic",
+                    "To describe the physical parts of a modern car",
+                    "To persuade the readers that cars should be banned in the city",
+                    "To explain the steps on how to drive a car safely",
+                    "To retell the writer's past accident on the road"
+                ],
+                answer: 2,
+                explanation: "Fungsi sosial (Social Function) dari Analytical Exposition adalah meyakinkan pembaca (to persuade the readers) bahwa suatu topik penting dan perlu diperhatikan (bahwa mobil sebaiknya dilarang di kota)."
+            },
+            {
+                id: 13,
+                topic: "Reading Comprehension",
+                passageKey: "cars",
+                question: "Which of the following statements is <strong>NOT TRUE</strong> according to the text?",
+                options: [
+                    "Cars contribute to most of the pollution in the world.",
+                    "Cars are considered the biggest killers on the roads today.",
+                    "Noise from cars can make it difficult for people to concentrate on homework.",
+                    "Cars help city residents sleep soundly at night.",
+                    "Deadly gases from cars can trigger asthma."
+                ],
+                answer: 3,
+                explanation: "Pernyataan yang tidak sesuai isi bacaan adalah 'Cars help city residents sleep soundly at night', karena paragraf 4 justru menyatakan kebisingan mobil membuat orang sulit tidur di malam hari ('find it hard to sleep at night')."
+            },
+            {
+                id: 14,
+                topic: "Topic / Title",
+                passageKey: "cars",
+                question: "If we want to give another suitable title that best represents the main idea of the text, what would it be?",
+                options: [
+                    "The Advantages of Driving Private Cars",
+                    "How to Manufacture Eco-Friendly Vehicles",
+                    "The Negative Impacts of Cars in the City",
+                    "A Guide to Crossing Busy City Streets",
+                    "The History of Automotive Industry"
+                ],
+                answer: 2,
+                explanation: "Keseluruhan isi teks membahas dampak buruk penggunaan mobil di kota besar (polusi, kecelakaan, kebisingan), sehingga judul yang paling tepat adalah 'The Negative Impacts of Cars in the City'."
+            },
+            {
+                id: 15,
+                topic: "Procedure Text – SEA Bank",
+                passageKey: "seabank",
+                question: "Based on the SeaBank text above, what is the social function of the text?",
+                options: [
+                    "To persuade people to borrow money from SeaBank",
+                    "To tell the readers how to open a SeaBank account step by step",
+                    "To describe the history of digital banking in Indonesia",
+                    "To complain about slow internet connection during registration",
+                    "To compare SeaBank with traditional banks"
+                ],
+                answer: 1,
+                explanation: "Teks ini adalah Procedure Text yang bertujuan menjelaskan langkah-langkah cara mendaftar/membuka rekening SeaBank secara berurutan ('to tell the readers how to open a SeaBank account step by step')."
+            },
+            {
+                id: 16,
+                topic: "Imperative Sentence",
+                passageKey: "seabank",
+                question: "Look at the security instruction: <em>\"Never share your OTP code, password, or PIN with anyone!\"</em><br>What is the function of using this imperative sentence in the text?",
+                options: [
+                    "To ask a question about the user's password",
+                    "To warn and protect users from account theft or fraud",
+                    "To describe the appearance of the OTP code",
+                    "To entertain the readers with a joke",
+                    "To show past events in the registration process"
+                ],
+                answer: 1,
+                explanation: "Kalimat perintah larangan ('Never share...') berfungsi sebagai peringatan keamanan (to warn and protect users) agar pengguna tidak menjadi korban pembobolan akun."
+            },
+            {
+                id: 17,
+                topic: "Simple Present Tense",
+                passageKey: "seabank",
+                question: "Which of the following sentences about SeaBank registration is written in the <strong>Simple Present Tense</strong>?",
+                options: [
+                    "Rina downloaded the SeaBank application yesterday.",
+                    "The system is verifying my facial photo right now.",
+                    "SeaBank requires an original e-KTP for identity verification.",
+                    "We will open a new digital savings account tomorrow.",
+                    "They had completed the registration before noon."
+                ],
+                answer: 2,
+                explanation: "Kalimat 'SeaBank requires an original e-KTP...' menggunakan Verb-1 + s ('requires') yang merupakan pola Simple Present Tense untuk menyatakan fakta/ketentuan."
+            },
+            {
+                id: 18,
+                topic: "Numeracy – Procedure",
+                passageKey: "seabank",
+                question: "Look at the estimated duration table in the SeaBank procedure text. If Budi follows all 4 steps smoothly without any delay, how many minutes does he need to complete the entire registration process?",
+                options: [
+                    "8 minutes",
+                    "11 minutes",
+                    "13 minutes",
+                    "15 minutes",
+                    "24 minutes"
+                ],
+                answer: 3,
+                explanation: "Berdasarkan tabel waktu: Step 1 (2 menit) + Step 2 (4 menit) + Step 3 (2 menit) + Step 4 (7 menit) = 15 menit."
+            },
+            {
+                id: 19,
+                topic: "Reading Comprehension – Procedure",
+                passageKey: "seabank",
+                question: "Andi registered his SeaBank account yesterday morning, and now it has been more than 24 hours, yet his account is still not approved. Based on the text, what should Andi do?",
+                options: [
+                    "Create three new accounts using different phone numbers",
+                    "Share his OTP code on social media to ask for help",
+                    "Contact SeaBank Customer Service via live chat or call center",
+                    "Uninstall the application and never use digital banks again",
+                    "Take a photo of his friend's e-KTP instead"
+                ],
+                answer: 2,
+                explanation: "Pada bagian catatan keamanan disebutkan: 'If your account has not been approved after 24 hours, contact SeaBank Customer Service via live chat or call center.'"
+            },
+            {
+                id: 20,
+                topic: "Critical Thinking – Procedure",
+                passageKey: "seabank",
+                question: "Before starting the SeaBank registration at night, what is the best preparation a user should make to ensure Step 2 and Step 3 succeed?",
+                options: [
+                    "Turn off all lights in the bedroom so the screen looks brighter",
+                    "Prepare a photocopy of the e-KTP and sit in a dark room",
+                    "Prepare the original e-KTP and ensure the room has good lighting for photos",
+                    "Borrow a neighbor's phone number that has no signal",
+                    "Write down the PIN on the back of the e-KTP"
+                ],
+                answer: 2,
+                explanation: "Step 2 membutuhkan foto e-KTP asli ('original e-KTP') dan Step 3 membutuhkan verifikasi wajah di ruangan terang ('in a bright room'), sehingga persiapan terbaik adalah menyiapkan e-KTP asli dan pencahayaan ruangan yang baik."
+            },
+            {
+                id: 21,
+                topic: "Giving Opinion",
+                passageKey: null,
+                question: "Read the dialogue:<br><strong>Teacher:</strong> \"What do you think about allowing students to use smartphones during English class?\"<br><strong>Bagas:</strong> \"In my view, smartphones are very helpful as long as we use them to access online dictionaries and educational quizzes, not for playing games.\"<br><br>What can we conclude about Bagas's opinion?",
+                options: [
+                    "He completely rejects the use of smartphones in school.",
+                    "He agrees with using smartphones conditionally for learning purposes.",
+                    "He thinks smartphones should only be used for playing games in class.",
+                    "He believes online dictionaries are useless for English lessons.",
+                    "He prefers banning all electronic devices at school."
+                ],
+                answer: 1,
+                explanation: "Bagas berpendapat bahwa smartphone sangat membantu selama digunakan untuk kamus daring dan kuis edukasi, bukan bermain game. Artinya ia setuju secara bersyarat untuk tujuan belajar."
+            },
+            {
+                id: 22,
+                topic: "Preposition – Since",
+                passageKey: null,
+                question: "<em>\"Daffa loves martial arts. He has joined the Karate extracurricular club at SMK Banjar Asri Cimaung _______ 2024.\"</em><br><br>Choose the most appropriate preposition to indicate the starting point of time:",
+                options: [
+                    "for",
+                    "during",
+                    "since",
+                    "until",
+                    "between"
+                ],
+                answer: 2,
+                explanation: "Preposition 'since' digunakan bersama Present Perfect ('has joined') untuk menunjukkan titik awal waktu dimulainya suatu kegiatan ('since 2024')."
+            },
+            {
+                id: 23,
+                topic: "Preposition – Beside",
+                passageKey: null,
+                question: "<em>\"In the computer laboratory, Siti sits right _______ Nabila so they can easily share the computer monitor during the typing practice.\"</em><br><br>Which preposition best completes the sentence to show position next to someone?",
+                options: [
+                    "between",
+                    "under",
+                    "beside",
+                    "above",
+                    "through"
+                ],
+                answer: 2,
+                explanation: "'Beside' berarti 'di samping', tepat digunakan untuk menggambarkan posisi Siti yang duduk tepat di sebelah Nabila agar dapat berbagi monitor."
+            },
+            {
+                id: 24,
+                topic: "Preposition – Between",
+                passageKey: null,
+                question: "<em>\"During the automotive workshop practice, the mechanic instructor showed the students that the spark plug is located _______ the intake valve and the exhaust valve.\"</em><br><br>Which preposition correctly shows a position in the middle of two objects?",
+                options: [
+                    "among",
+                    "beside",
+                    "between",
+                    "behind",
+                    "inside"
+                ],
+                answer: 2,
+                explanation: "Preposition 'between' digunakan untuk menunjukkan posisi suatu benda di antara dua benda lainnya ('the intake valve and the exhaust valve')."
+            },
+            {
+                id: 25,
+                topic: "Preposition – During",
+                passageKey: null,
+                question: "<em>\"The students remained calm and spoke confidently _______ the English presentation competition in the school hall.\"</em><br><br>Choose the right preposition to indicate when the action happened throughout the event:",
+                options: [
+                    "since",
+                    "during",
+                    "beside",
+                    "between",
+                    "from"
+                ],
+                answer: 1,
+                explanation: "Preposition 'during' diikuti oleh kata benda peristiwa ('the English presentation competition') untuk menyatakan sepanjang waktu berlangsungnya kegiatan tersebut."
+            },
+            {
+                id: 26,
+                topic: "Phrasal Verb – Turn On",
+                passageKey: null,
+                question: "<em>\"Before starting the group presentation, Rendi plugged in the power cable and pressed the power button to _______ the laptop and the LCD projector.\"</em><br><br>Which phrasal verb is correct for starting electronic devices?",
+                options: [
+                    "turn off",
+                    "turn down",
+                    "turn on",
+                    "put off",
+                    "take off"
+                ],
+                answer: 2,
+                explanation: "Phrasal verb 'turn on' berarti menghidupkan/menyalakan perangkat elektronik seperti laptop dan proyektor."
+            },
+            {
+                id: 27,
+                topic: "Procedure Text – Connecting JetFlash",
+                passageKey: "jetflash",
+                question: "What is the social function of the text <em>\"How to Connect and Safely Remove Your JetFlash USB Drive\"</em>?",
+                options: [
+                    "To advertise a new brand of JetFlash USB drive",
+                    "To provide instructions on how to properly connect and safely eject a JetFlash",
+                    "To explain how to repair a broken computer motherboard",
+                    "To tell a funny story about losing a flash drive at school",
+                    "To compare the storage capacity of different USB drives"
+                ],
+                answer: 1,
+                explanation: "Tujuan sosial teks prosedur ini adalah memberikan petunjuk langkah demi langkah cara menghubungkan dan melepas perangkat JetFlash dengan aman."
+            },
+            {
+                id: 28,
+                topic: "Procedure Text – Important Note",
+                passageKey: "jetflash",
+                question: "What is the main function of the <strong>Important Note</strong> section at the end of the JetFlash procedure text?",
+                options: [
+                    "To list the price of the JetFlash in computer stores",
+                    "To warn users about the risk of data corruption and hardware damage if ejected improperly",
+                    "To show how to format the memory chip quickly",
+                    "To explain how to clean the computer screen",
+                    "To encourage users to pull out the USB drive forcefully"
+                ],
+                answer: 1,
+                explanation: "Bagian 'Important Note' berfungsi mengingatkan/memperingatkan pengguna akan risiko kerusakan data ('corrupt your files') dan kerusakan chip memori jika mencabut USB tanpa prosedur 'Safely Remove Hardware'."
+            },
+            {
+                id: 29,
+                topic: "Vocabulary – Similar Meaning",
+                passageKey: "jetflash",
+                question: "Look at Step 2: <em>\"Insert the JetFlash firmly into an available USB port on your computer.\"</em><br>Which sentence has a similar meaning to the instruction above?",
+                options: [
+                    "Pull the JetFlash out of the computer port quickly.",
+                    "Plug the JetFlash securely into an empty USB slot on your PC.",
+                    "Place the JetFlash on top of the computer monitor.",
+                    "Clean the USB port using water before inserting the drive.",
+                    "Remove all cables connected to your computer."
+                ],
+                answer: 1,
+                explanation: "'Insert ... firmly into an available USB port' memiliki makna serupa dengan 'Plug ... securely into an empty USB slot' (colokkan dengan mantap/aman ke slot USB yang tersedia)."
+            },
+            {
+                id: 30,
+                topic: "Procedure Text – Sequence of Steps",
+                passageKey: "jetflash",
+                question: "Fajar wants to transfer his presentation file from his JetFlash, but he notices that the metal connector of the JetFlash is covered in dust. Based on the procedure text, what should he do first?",
+                options: [
+                    "Insert it directly into the USB port as hard as possible",
+                    "Wash the JetFlash connector with soap and water",
+                    "Clean the connector gently with a dry, soft cloth before plugging it in",
+                    "Click 'Safely Remove Hardware' on the taskbar",
+                    "Blow wet air onto the computer's motherboard"
+                ],
+                answer: 2,
+                explanation: "Sesuai Langkah 1 (Step 1): 'If it is dusty or dirty, clean it gently using a dry, soft cloth before plugging it in.'"
+            },
+            {
+                id: 31,
+                topic: "Critical Thinking – Procedure Text",
+                passageKey: "jetflash",
+                question: "Case evaluation:<br><em>Kevin was in a hurry after printing his assignment. While the file was still being copied, he immediately yanked his JetFlash out of the computer without clicking 'Safely Remove Hardware'.</em><br><br>Based on the safety procedure in the text, what is the most likely consequence of Kevin's action?",
+                options: [
+                    "The computer will automatically shut down forever.",
+                    "His files may become corrupted and the JetFlash memory chip could be damaged.",
+                    "The JetFlash storage capacity will double automatically.",
+                    "The dusty connector will become clean by itself.",
+                    "The file transfer will finish faster outside the computer."
+                ],
+                answer: 1,
+                explanation: "Evaluasi berdasarkan 'Important Note': mencabut langsung saat transfer data berlangsung ('Pulling it out directly while data is being transferred') dapat merusak file ('corrupt your files') dan merusak chip memori secara permanen."
+            },
+            {
+                id: 32,
+                topic: "Analytical Exposition – Smoking in Restaurant",
+                passageKey: "smoking",
+                question: "Based on the text <em>\"Why Smoking Should Be Banned in Restaurants\"</em>, which of the following is one of the reasons supporting the ban?",
+                options: [
+                    "Cigarette smoke makes restaurant food taste more delicious.",
+                    "Smoking in restaurants is impolite and the foul smell puts people off their food.",
+                    "Second-hand smoke improves the health of non-smokers.",
+                    "Cigarette ash keeps the restaurant tables clean from insects.",
+                    "Smokers always pay double for their meals."
+                ],
+                answer: 1,
+                explanation: "Pada paragraf kedua disebutkan alasan pertama larangan merokok di restoran: 'Firstly, smoking in a restaurant is impolite. The smell of the smoke affects all people and can turn them off their food.'"
+            },
+            {
+                id: 33,
+                topic: "Vocabulary – Meaning in Context",
+                passageKey: "smoking",
+                question: "Look at the sentence in the conclusion: <em>\"In conclusion, smoking in restaurants should be strictly prohibited for those strong <strong>reasons</strong>.\"</em><br>What does the word 'reasons' mean in this context?",
+                options: [
+                    "Excuses to allow people to smoke",
+                    "Logical arguments or causes that justify the ban",
+                    "Types of expensive cigarettes sold in restaurants",
+                    "Menus offered to restaurant customers",
+                    "Warnings written on cigarette packs"
+                ],
+                answer: 1,
+                explanation: "Kata 'reasons' dalam konteks penutup teks argumentasi berarti alasan-alasan atau argumen logis yang mendasari pelarangan merokok di restoran."
+            },
+            {
+                id: 34,
+                topic: "Text Classification",
+                passageKey: "smoking",
+                question: "A text that presents a writer's point of view on an issue and consists of <strong>Introduction (Thesis), Arguments, and Conclusion (Reiteration)</strong> is classified as ...",
+                options: [
+                    "Narrative Text",
+                    "Recount Text",
+                    "Procedure Text",
+                    "Analytical Exposition Text",
+                    "News Item Text"
+                ],
+                answer: 3,
+                explanation: "Teks yang memiliki struktur Introduction (Thesis), Arguments, dan Conclusion (Reiteration) untuk memaparkan sudut pandang penulis diklasifikasikan sebagai Analytical Exposition Text."
+            },
+            {
+                id: 35,
+                topic: "Social Function – Analytical Exposition",
+                passageKey: "smoking",
+                question: "What is the main purpose of the writer in writing the text about banning smoking in restaurants?",
+                options: [
+                    "To entertain readers with a story about a famous chef",
+                    "To convince readers that smoking must not be allowed in restaurants",
+                    "To teach readers how to quit smoking in seven days",
+                    "To describe the interior design of a non-smoking cafe",
+                    "To report the number of restaurants in the city"
+                ],
+                answer: 1,
+                explanation: "Tujuan penulisan teks Analytical Exposition ini adalah meyakinkan pembaca (to convince/persuade readers) bahwa merokok harus dilarang di dalam restoran."
+            },
+            {
+                id: 36,
+                topic: "Vocabulary – Synonym",
+                passageKey: "smoking",
+                question: "<em>\"Another reason is that it is <strong>dangerous</strong> to health.\"</em><br>What is the closest synonym for the word 'dangerous'?",
+                options: [
+                    "Safe",
+                    "Harmless",
+                    "Hazardous",
+                    "Beneficial",
+                    "Healthy"
+                ],
+                answer: 2,
+                explanation: "Sinonim kata 'dangerous' (berbahaya) adalah 'hazardous' (berbahaya/berisiko tinggi), sedangkan 'safe', 'harmless', 'beneficial', dan 'healthy' adalah lawan katanya."
+            },
+            {
+                id: 37,
+                topic: "Reading Comprehension",
+                passageKey: "smoking",
+                question: "According to the text, all of the following are negative impacts of smoking in restaurants, <strong>EXCEPT</strong> ...",
+                options: [
+                    "Causing serious respiratory diseases for non-smokers",
+                    "Contaminating food with cigarette ash and butts",
+                    "Creating potential fire hazards",
+                    "Disturbing other customers with foul-smelling smoke",
+                    "Increasing the appetite of non-smoking customers"
+                ],
+                answer: 4,
+                explanation: "Semua pilihan merupakan dampak negatif merokok dalam teks KECUALI 'Increasing the appetite of non-smoking customers' (meningkatkan nafsu makan), karena teks menyatakan asap rokok justru menghilangkan selera makan ('turn them off their food')."
+            },
+            {
+                id: 38,
+                topic: "Conjunction – So",
+                passageKey: null,
+                question: "<em>\"It was raining heavily outside and the road was very slippery, _______ Galih decided to wear his raincoat and ride his motorcycle slowly.\"</em><br><br>Choose the best conjunction to show the result/consequence:",
+                options: [
+                    "because",
+                    "although",
+                    "so",
+                    "but",
+                    "unless"
+                ],
+                answer: 2,
+                explanation: "Conjunction 'so' (sehingga/jadi) digunakan untuk menghubungkan sebab (hujan deras & jalan licin) dengan akibat/keputusan (Galih memakai jas hujan dan berkendara pelan)."
+            },
+            {
+                id: 39,
+                topic: "Conjunction – Finally",
+                passageKey: null,
+                question: "<em>\"Putri studied hard every night, reviewed all the English modules, and practiced the sample tests. _______, she achieved the highest score in the ASAS examination.\"</em><br><br>Which conjunction best shows the final sequence or outcome?",
+                options: [
+                    "First",
+                    "However",
+                    "Finally",
+                    "Meanwhile",
+                    "Otherwise"
+                ],
+                answer: 2,
+                explanation: "Conjunction 'Finally' (akhirnya) digunakan untuk menunjukkan hasil akhir dari rangkaian usaha belajar yang dilakukan Putri."
+            },
+            {
+                id: 40,
+                topic: "Correlative Conjunction – Not Only … But Also",
+                passageKey: null,
+                question: "<em>\"The eleventh-grade students of SMK Banjar Asri Cimaung are _______ disciplined in following school rules _______ active in participating in vocational competitions.\"</em><br><br>Select the correct pair of correlative conjunctions:",
+                options: [
+                    "either ... nor",
+                    "neither ... or",
+                    "not only ... but also",
+                    "both ... or",
+                    "whether ... and"
+                ],
+                answer: 2,
+                explanation: "Pasangan correlative conjunction yang tepat untuk menggabungkan dua sifat positif yang setara ('disciplined' dan 'active') adalah 'not only ... but also' (tidak hanya ... tetapi juga)."
+            }
+        ];
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT
+        // =========================================================================
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = []; // stores option index (0-4) or null
+        let isPassageExpanded = true;
+
+        // =========================================================================
+        // 4. INITIALIZATION & QUIZ FLOW
+        // =========================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+        });
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz(forceShuffle = false) {
+            const shouldShuffle = forceShuffle || document.getElementById("shuffle-start-checkbox").checked;
+            
+            // Clone questions
+            activeQuestions = shouldShuffle ? shuffleArray(questionsData) : [...questionsData];
+            currentIndex = 0;
+            userAnswers = new Array(activeQuestions.length).fill(null);
+
+            // Switch Views
+            document.getElementById("view-intro").classList.add("hidden");
+            document.getElementById("view-result").classList.add("hidden");
+            document.getElementById("view-quiz").classList.remove("hidden");
+
+            renderNavGrid();
+            renderQuestion(0);
+            updateProgressUI();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function restartQuiz(shuffle) {
+            startQuiz(shuffle);
+        }
+
+        // =========================================================================
+        // 5. RENDERING QUESTION & PASSAGE
+        // =========================================================================
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = activeQuestions[index];
+
+            // Update Badges & Meta
+            document.getElementById("question-number-badge").textContent = `Soal No. ${index + 1}`;
+            document.getElementById("question-topic-badge").textContent = `${q.topic} (Kisi-kisi #${q.id})`;
+            
+            const statusTag = document.getElementById("question-status-tag");
+            if (userAnswers[index] !== null) {
+                statusTag.textContent = "Sudah dijawab";
+                statusTag.className = "text-xs font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md";
+            } else {
+                statusTag.textContent = "Belum dijawab";
+                statusTag.className = "text-xs font-medium text-slate-400";
+            }
+
+            // Handle Reading Passage
+            const passageContainer = document.getElementById("passage-container");
+            if (q.passageKey && passages[q.passageKey]) {
+                const pData = passages[q.passageKey];
+                document.getElementById("passage-badge").textContent = pData.title;
+                document.getElementById("passage-content").innerHTML = pData.content;
+                passageContainer.classList.remove("hidden");
+            } else {
+                passageContainer.classList.add("hidden");
+            }
+
+            // Render Question Text
+            document.getElementById("question-text").innerHTML = q.question;
+
+            // Render Options
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E"];
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectOption(optIdx);
+                
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 group ${
+                    isSelected
+                        ? "border-blue-900 bg-blue-50/80 shadow-xs"
+                        : "border-slate-200 hover:border-blue-300 hover:bg-slate-50"
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 transition ${
+                        isSelected
+                            ? "bg-blue-900 text-white"
+                            : "bg-slate-100 text-slate-700 group-hover:bg-blue-100 group-hover:text-blue-900"
+                    }">
+                        ${letters[optIdx]}
+                    </span>
+                    <span class="text-sm sm:text-[15px] pt-1 leading-snug ${
+                        isSelected ? "font-semibold text-blue-950" : "text-slate-700"
+                    }">
+                        ${optText}
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Prev / Next button states
+            document.getElementById("btn-prev").disabled = index === 0;
+            const btnNext = document.getElementById("btn-next");
+            if (index === activeQuestions.length - 1) {
+                btnNext.innerHTML = `<span>Selesai</span><i data-lucide="check-circle-2" class="w-4 h-4"></i>`;
+                btnNext.onclick = attemptFinishQuiz;
+                btnNext.className = "px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-sm";
+            } else {
+                btnNext.innerHTML = `<span>Selanjutnya</span><i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+                btnNext.onclick = nextQuestion;
+                btnNext.className = "px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-medium text-sm flex items-center gap-2 transition shadow-sm";
+            }
+
+            updateNavGridHighlight();
+            lucide.createIcons();
+        }
+
+        function togglePassageSize() {
+            const content = document.getElementById("passage-content");
+            const btn = document.getElementById("toggle-passage-btn");
+            isPassageExpanded = !isPassageExpanded;
+            if (isPassageExpanded) {
+                content.classList.remove("max-h-24");
+                content.classList.add("max-h-80");
+                btn.textContent = "Perkecil Teks";
+            } else {
+                content.classList.remove("max-h-80");
+                content.classList.add("max-h-24");
+                btn.textContent = "Perbesar Teks";
+            }
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion(currentIndex);
+            updateProgressUI();
+        }
+
+        function clearCurrentAnswer() {
+            userAnswers[currentIndex] = null;
+            renderQuestion(currentIndex);
+            updateProgressUI();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                renderQuestion(currentIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                renderQuestion(currentIndex + 1);
+            }
+        }
+
+        // =========================================================================
+        // 6. NAVIGATION GRID & PROGRESS BAR
+        // =========================================================================
+        function renderNavGrid() {
+            const grid = document.getElementById("question-nav-grid");
+            grid.innerHTML = "";
+            activeQuestions.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = `nav-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => renderQuestion(idx);
+                btn.className = "h-9 rounded-lg text-xs font-bold transition border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100";
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateNavGridHighlight() {
+            activeQuestions.forEach((_, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+                const isAnswered = userAnswers[idx] !== null;
+                const isCurrent = idx === currentIndex;
+
+                if (isCurrent) {
+                    btn.className = "h-9 rounded-lg text-xs font-extrabold transition bg-blue-900 text-white ring-2 ring-blue-400 ring-offset-1";
+                } else if (isAnswered) {
+                    btn.className = "h-9 rounded-lg text-xs font-bold transition bg-emerald-500 text-white border border-emerald-600 hover:bg-emerald-600";
+                } else {
+                    btn.className = "h-9 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200";
+                }
+            });
+        }
+
+        function updateProgressUI() {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const total = activeQuestions.length;
+            const pct = Math.round((answeredCount / total) * 100);
+
+            document.getElementById("header-answered-count").textContent = `${answeredCount} / ${total}`;
+            document.getElementById("nav-progress-pct").textContent = `${pct}%`;
+            document.getElementById("nav-progress-bar").style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // 7. CONFIRMATION MODAL & FINISH EVALUATION
+        // =========================================================================
+        function attemptFinishQuiz() {
+            const unansweredCount = userAnswers.filter(a => a === null).length;
+            const modal = document.getElementById("confirm-modal");
+            const title = document.getElementById("modal-title");
+            const msg = document.getElementById("modal-message");
+
+            if (unansweredCount > 0) {
+                title.textContent = `Masih Ada ${unansweredCount} Soal Belum Dijawab!`;
+                msg.innerHTML = `Anda baru menjawab <strong>${activeQuestions.length - unansweredCount}</strong> dari <strong>${activeQuestions.length}</strong> soal. Soal yang kosong akan dihitung salah. Tetap selesaikan dan lihat nilai?`;
+            } else {
+                title.textContent = "Selesaikan Latihan Soal?";
+                msg.textContent = "Semua 40 soal sudah terjawab. Klik 'Ya, Lihat Nilai' untuk melihat persentase skor dan pembahasan lengkap.";
+            }
+
+            modal.classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirm-modal").classList.add("hidden");
+        }
+
+        function finishQuiz() {
+            closeConfirmModal();
+
+            // Calculate Results
+            let correctCount = 0;
+            let wrongCount = 0;
+            let unansweredCount = 0;
+
+            activeQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                if (userAns === null) {
+                    unansweredCount++;
+                } else if (userAns === q.answer) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const total = activeQuestions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            // Switch Views
+            document.getElementById("view-quiz").classList.add("hidden");
+            document.getElementById("view-result").classList.remove("hidden");
+
+            // Populate Summary Numbers
+            document.getElementById("result-percentage").textContent = `${percentage}%`;
+            document.getElementById("result-correct-count").textContent = correctCount;
+            document.getElementById("result-wrong-count").textContent = wrongCount;
+            document.getElementById("result-unanswered-count").textContent = unansweredCount;
+
+            // Filter counts
+            document.getElementById("filter-count-correct").textContent = correctCount;
+            document.getElementById("filter-count-wrong").textContent = wrongCount + unansweredCount;
+
+            // Animate Circular Gauge
+            const circle = document.getElementById("score-circle-progress");
+            const circumference = 326.72;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            // Set Color & Grade Badge based on Score
+            const gradeBadge = document.getElementById("result-grade-badge");
+            if (percentage >= 85) {
+                circle.setAttribute("stroke", "#10b981"); // Emerald
+                gradeBadge.textContent = "Predikat: Sangat Baik (A)";
+                gradeBadge.className = "mt-3 px-4 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+            } else if (percentage >= 75) {
+                circle.setAttribute("stroke", "#1e3a8a"); // Blue
+                gradeBadge.textContent = "Predikat: Baik / Tuntas KKM (B)";
+                gradeBadge.className = "mt-3 px-4 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900";
+            } else if (percentage >= 60) {
+                circle.setAttribute("stroke", "#f59e0b"); // Amber
+                gradeBadge.textContent = "Predikat: Cukup (C)";
+                gradeBadge.className = "mt-3 px-4 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+            } else {
+                circle.setAttribute("stroke", "#e11d48"); // Rose
+                gradeBadge.textContent = "Predikat: Perlu Belajar Lagi (D)";
+                gradeBadge.className = "mt-3 px-4 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+            }
+
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+            }, 100);
+
+            // Render Mini Status Map
+            renderMiniStatusMap();
+
+            // Render All Review Cards
+            filterReview("all");
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderMiniStatusMap() {
+            const mapContainer = document.getElementById("result-mini-map");
+            mapContainer.innerHTML = "";
+
+            activeQuestions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.answer;
+                const pill = document.createElement("button");
+                pill.type = "button";
+                pill.textContent = idx + 1;
+                pill.title = isCorrect ? `Soal ${idx + 1}: Benar` : `Soal ${idx + 1}: Salah/Kosong`;
+                pill.onclick = () => {
+                    filterReview("all");
+                    const card = document.getElementById(`review-card-${idx}`);
+                    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+                };
+                pill.className = `w-7 h-7 rounded-md text-xs font-bold text-white transition hover:scale-110 ${
+                    isCorrect ? "bg-emerald-500" : "bg-rose-500"
+                }`;
+                mapContainer.appendChild(pill);
+            });
+        }
+
+        // =========================================================================
+        // 8. DETAILED REVIEW & FILTERING
+        // =========================================================================
+        function filterReview(filterType) {
+            // Update Active Filter Button Styling
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = "filter-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-900 text-white transition";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+
+            const container = document.getElementById("review-list-container");
+            container.innerHTML = "";
+            const letters = ["A", "B", "C", "D", "E"];
+            let displayedCount = 0;
+
+            activeQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.answer;
+
+                if (filterType === "correct" && !isCorrect) return;
+                if (filterType === "wrong" && isCorrect) return;
+
+                displayedCount++;
+
+                const card = document.createElement("div");
+                card.id = `review-card-${idx}`;
+                card.className = `rounded-2xl border-2 p-5 sm:p-6 transition ${
+                    isCorrect
+                        ? "border-emerald-200 bg-emerald-50/20"
+                        : "border-rose-200 bg-rose-50/20"
+                }`;
+
+                // Status Badge
+                const statusBadge = isCorrect
+                    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i data-lucide="check" class="w-3.5 h-3.5"></i> BENAR</span>`
+                    : userAns === null
+                        ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700"><i data-lucide="minus" class="w-3.5 h-3.5"></i> TIDAK DIJAWAB</span>`
+                        : `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800"><i data-lucide="x" class="w-3.5 h-3.5"></i> SALAH</span>`;
+
+                // Build Options Review HTML
+                let optionsHtml = "";
+                q.options.forEach((optText, optIdx) => {
+                    const isThisCorrect = optIdx === q.answer;
+                    const isThisUserChoice = optIdx === userAns;
+
+                    let rowStyle = "border-slate-200 bg-white text-slate-600";
+                    let badgeStyle = "bg-slate-100 text-slate-600";
+                    let tagHtml = "";
+
+                    if (isThisCorrect) {
+                        rowStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                        badgeStyle = "bg-emerald-600 text-white";
+                        tagHtml = `<span class="ml-auto text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Kunci Jawaban</span>`;
+                    } else if (isThisUserChoice && !isCorrect) {
+                        rowStyle = "border-rose-500 bg-rose-50 text-rose-950 font-semibold";
+                        badgeStyle = "bg-rose-600 text-white";
+                        tagHtml = `<span class="ml-auto text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">Jawaban Anda</span>`;
+                    }
+
+                    if (isThisCorrect && isThisUserChoice) {
+                        tagHtml = `<span class="ml-auto text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Jawaban Anda (Benar)</span>`;
+                    }
+
+                    optionsHtml += `
+                        <div class="p-3 rounded-xl border ${rowStyle} flex items-center gap-3 text-xs sm:text-sm">
+                            <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold shrink-0 ${badgeStyle}">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="flex-grow">${optText}</span>
+                            ${tagHtml}
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-200/80">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-sm text-slate-900">Soal No. ${idx + 1}</span>
+                            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                                ${q.topic} (Indikator #${q.id})
+                            </span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+
+                    <div class="text-sm sm:text-[15px] text-slate-900 font-medium leading-relaxed mb-4">
+                        ${q.question}
+                    </div>
+
+                    <div class="space-y-2 mb-4">
+                        ${optionsHtml}
+                    </div>
+
+                    <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700">
+                        <span class="font-bold text-blue-950 block mb-1">💡 Pembahasan:</span>
+                        ${q.explanation}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            if (displayedCount === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-500 text-sm">
+                        Tidak ada soal dalam kategori filter ini.
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+    </script>
 </body>
 </html>
